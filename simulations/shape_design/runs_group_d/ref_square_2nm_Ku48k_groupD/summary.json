@@ -1,6 +1,6 @@
 {
   "run_id": "ref_square_2nm_Ku48k_groupD",
-  "timestamp": "2026-12-09T07:26:50",
+  "timestamp": "2026-12-20T14:54:58",
   "shape": "ref_square",
   "cell_nm": 2.0,
   "ku": 48000.0,
@@ -102,11 +102,11 @@
       "down": {
         "status": "resolved",
         "window_coarse_mT": [
-          0.0,
+          20.0,
           -20.0
         ],
         "window_5mT": [
-          0.0,
+          5.0,
           -5.0
         ],
         "brackets": {
@@ -115,21 +115,24 @@
             -1.0,
             0.0
           ],
-          "first_reverse_bracket_mT": null,
-          "bulk_flip_pre_idx": 0,
-          "bulk_flip_post_idx": 1,
-          "first_reverse_pre_idx": null,
-          "first_reverse_post_idx": null
+          "first_reverse_bracket_mT": [
+            0.0,
+            1.0
+          ],
+          "bulk_flip_pre_idx": 5,
+          "bulk_flip_post_idx": 6,
+          "first_reverse_pre_idx": 4,
+          "first_reverse_post_idx": 5
         }
       },
       "up": {
         "status": "resolved",
         "window_coarse_mT": [
-          0.0,
+          -20.0,
           20.0
         ],
         "window_5mT": [
-          0.0,
+          -5.0,
           5.0
         ],
         "brackets": {
@@ -138,11 +141,14 @@
             0.0,
             1.0
           ],
-          "first_reverse_bracket_mT": null,
-          "bulk_flip_pre_idx": 0,
-          "bulk_flip_post_idx": 1,
-          "first_reverse_pre_idx": null,
-          "first_reverse_post_idx": null
+          "first_reverse_bracket_mT": [
+            -1.0,
+            0.0
+          ],
+          "bulk_flip_pre_idx": 5,
+          "bulk_flip_post_idx": 6,
+          "first_reverse_pre_idx": 4,
+          "first_reverse_post_idx": 5
         }
       }
     },
@@ -154,5 +160,5 @@
       "Hc_mid_mT": 0.5
     }
   },
-  "total_elapsed_s": 443.1251314999972
+  "total_elapsed_s": 523.1732061999974
 }

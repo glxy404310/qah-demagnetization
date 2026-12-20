@@ -448,13 +448,15 @@ ia = read(TWO/"analysis/integrity_audit.json")
 counts = ia["counts"]
 assert ia["status"]=="PASS" and not ia["failures"] and counts["passed"] == 67
 records,anchors,solves = (counts[x] for x in ("GPU_field_rows","reused_anchors","GPU_field_solves"))
-assert records==9443 and records-anchors==solves==9187 and len(ia["retry_minus_1mT"])==5
+assert records==9473 and records-anchors==solves==9217 and len(ia["retry_minus_1mT"])==5
+assert ia["p_cutoff"]["all_passed"] and ia["p_cutoff"]["checked"]==ia["p_cutoff"]["required"]==10
+assert ia["group_d_protocol"]["seed_drift"]==0 and ia["group_d_protocol"]["resolved_branches"]==52
 fft = [ia["replays_1nm"][k]["fft"]["field_errors"] for k in (ring["shape"],hall["shape"])]
 err = [max(x["max_abs_mu0H_T"] for x in group.values()) for group in fft]
 assert max(err)<1e-15 and all(len(g)==5 for g in fft)
 assert all(x["relative_inf"]<1e-12 for g in fft for x in g.values())
 assert all(x["ulps"]<=2 for x in ia["positive_energy_steps"])
-print("PASS: phase I 488 / 82 / 3118, 12 branches x 2 tolerances; phase II CSV=JSON A7 B12 C3 D26 E4, 67/67, 9443 rows, 9187 solves, FFT",err)
+print("PASS: phase I 488 / 82 / 3118, 12 branches x 2 tolerances; phase II CSV=JSON A7 B12 C3 D26 E4, 67/67, 9473 rows, 9217 solves, p_cutoff 10/10, Group D 0 drift, FFT",err)
 
 
 # Layout follows the approved stage-I deck. Bars, panel fills and insets are
@@ -763,7 +765,7 @@ f"但只取正中间一个交换长度以内的区域，差值就缩到 {core:.2
 ("第一块反向区域","先看左图中心的浅色斑，再指右侧的共同区间。",
 f"红色表示朝上，蓝色表示朝下。方片和圆片都是中心先变浅，然后蓝色向外扩。长方形中间先出现一条反向带，再向两端推。这里用的是负 {snapshot:g} 毫特斯拉的快照，为了看清过程。真正的翻转区间要回到更细的扫场记录去读。",
 f"三种形状撤场后，归一化剩磁的绝对值都大于 0.999999。两套网格，每套各看下降和返回两支，一共 {total} 条支路，全落在 {coarse} 毫特斯拉。按当时的场步，排不出谁更难翻。",
-f"还有一个证据。翻转中途把所有磁矩先求矢量平均，再取模，最低只有 {trough:.2f}。如果大家一直平行，这个值应该接近一。所以我们下一步专门把侧边往中心移，看能不能削弱最先翻转位置的退磁场。",
+f"还有一个证据。在 ±185 毫特斯拉细扫的翻转中途，把所有磁矩先求矢量平均再取模，最低只有 {trough:.2f}（左图负 {snapshot:g} 毫特斯拉快照对应最低约 0.42）。如果大家一直平行，这个值应该接近一。所以我们下一步专门把侧边往中心移，看能不能削弱最先翻转位置的退磁场。",
 "翻到第 5 页，注意横轴从左到右越来越窄。"),
 ("压缩成核区附近的宽度","从右图最左边的两个点开始，沿蓝绿色实线指到最右端。",
 f"这次我们做了 {len(widths)} 种等面积矩形，把翻转区的场步加密到 1 毫特斯拉。最左边两个点，短边从 {sq['w_nm']:g} 纳米减到 {rect4['w_nm']:g} 纳米，矫顽场中点只提高了 {mid(rect4)-mid(sq):g} 毫特斯拉，正好解释了第一阶段为什么分不出来。",
@@ -782,7 +784,7 @@ f"第二种办法是在方形膜上开 {fp['n_slots']} 个槽，留下两端的�
 "翻到第 8 页，先找三张图里的红色轮廓。"),
 ("六端 Hall bar","从上到下比较三处红圈，随后指右表最后一行。",
 f"这三种霍尔条的主沟道都是 {hall['wc_nm']:g} 纳米宽。红圈标出最早反向的位置。虽然交叉口更宽，静态反向场也更强，但三次都是两处交叉之间的沟道先翻。",
-f"我们把交叉中心和沟道中段各取一个同样大小的圆，两个场幅相减，就得到表里的交叉超量。前两行只把直角改成圆角，超量分别是 {sharp['cross_minus_chan_mT']:.2f} 和 {fillet['cross_minus_chan_mT']:.2f} 毫特斯拉，矫顽场都在 {hc(sharp)} 毫特斯拉。",
+f"我们把交叉中心和沟道中段各取一个同样大小的圆，两个场幅相减，就得到表里的交叉超量。前两行将直角改为圆角并把沟道长由 {sharp['lc_nm']:g} 微调至 {fillet['lc_nm']:g} 纳米以保持等面积，超量分别是 {sharp['cross_minus_chan_mT']:.2f} 和 {fillet['cross_minus_chan_mT']:.2f} 毫特斯拉，矫顽场都在 {hc(sharp)} 毫特斯拉。",
 f"探针收窄到 {hall['wp_nm']:g} 纳米，超量降到 {hall['cross_minus_chan_mT']:.2f}，接近减半。矫顽场却只提高一个场步。为了保持面积，我们同时加长了沟道，所以更有把握的结论是交叉区场差变小了。",
 "翻到第 9 页，看看材料本身不容易维持垂直磁化时会怎样。"),
 ("靠近各向异性临界区","指左图横轴 5.2 处，再向左移到 4.8。",

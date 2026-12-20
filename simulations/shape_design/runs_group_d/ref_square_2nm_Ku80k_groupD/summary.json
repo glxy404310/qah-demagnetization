@@ -1,6 +1,6 @@
 {
   "run_id": "ref_square_2nm_Ku80k_groupD",
-  "timestamp": "2026-12-09T02:08:15",
+  "timestamp": "2026-12-20T15:11:44",
   "shape": "ref_square",
   "cell_nm": 2.0,
   "ku": 80000.0,
@@ -93,17 +93,17 @@
   },
   "hysteresis": {
     "coarse_all_converged": true,
-    "Mr_pos_over_Ms": 0.9999998468643623,
-    "Mr_pos_abs_mz": 0.9999998468643623,
+    "Mr_pos_over_Ms": 0.999999846852907,
+    "Mr_pos_abs_mz": 0.999999846852907,
     "Mr_pos_rev_frac": 0.0,
-    "Mr_neg_over_Ms": -0.9999998468644227,
+    "Mr_neg_over_Ms": -0.9999998468548624,
     "fallback_count": 0,
     "refinement": {
       "down": {
         "status": "resolved",
         "window_coarse_mT": [
           -180.0,
-          -220.0
+          -200.0
         ],
         "window_5mT": [
           -180.0,
@@ -129,7 +129,7 @@
         "status": "resolved",
         "window_coarse_mT": [
           180.0,
-          220.0
+          200.0
         ],
         "window_5mT": [
           180.0,
@@ -160,5 +160,5 @@
       "Hc_mid_mT": 180.5
     }
   },
-  "total_elapsed_s": 128.27491530000407
+  "total_elapsed_s": 126.71037199999773
 }

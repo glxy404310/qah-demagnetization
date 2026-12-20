@@ -5,6 +5,7 @@ import threading
 import json
 import logging
 import os
+import sys
 import time
 
 os.environ["TORCH_COMPILE_DISABLE"] = "1"
@@ -185,7 +186,7 @@ def replay(shape):
                        b_target_mT=target, overdrive_mT=drive, benchmark=timing, fft=fft)
         (path / "nuc_timeout.json").write_text(json.dumps(timeout, indent=2, allow_nan=False))
         print(shape, timeout, flush=True)
-        return
+        return timeout["status"]
     finally:
         timer.cancel()
     if shape in FFT_SHAPE:
@@ -206,18 +207,26 @@ def replay(shape):
     for file, data in [("nuc_summary.json", nuc), ("summary.json", summary)]:
         (path / file).write_text(json.dumps(data, indent=2, allow_nan=False))
     print(shape, first, nuc["elapsed_s"], flush=True)
+    return "completed"
 
 
-if __name__ == "__main__":
+def main():
     logging.disable(logging.INFO)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["benchmark", "replay", "both"], default="both")
     parser.add_argument("--shapes", choices=SHAPES, nargs="+", default=SHAPES)
     args = parser.parse_args()
     print(torch.cuda.get_device_name(0), flush=True)
+    exit_code = 0
     if args.only != "replay":
         for shape in args.shapes:
             benchmark(shape)
     if args.only != "benchmark":
         for shape in args.shapes:
-            replay(shape)
+            if replay(shape) == "first_reverse_timeout":
+                exit_code = 124
+    return exit_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

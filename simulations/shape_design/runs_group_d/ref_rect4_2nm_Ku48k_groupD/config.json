@@ -1,0 +1,53 @@
+{
+  "run_id": "ref_rect4_2nm_Ku48k_groupD",
+  "source": "run_group_d.py",
+  "geometry": {
+    "name": "ref_rect4",
+    "group": "A",
+    "kind": "rect",
+    "description": "Phase 1 4:1 rectangle baseline (400x100x4 nm)",
+    "params": {
+      "lx_nm": 400.0,
+      "ly_nm": 100.0
+    },
+    "box_nm": [
+      400.0,
+      100.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      200,
+      50,
+      2
+    ],
+    "origin_nm": [
+      -200.0,
+      -50.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 100.0,
+    "width_over_thickness": 25.0,
+    "width_over_lex": 10.634723105281115,
+    "aspect_ratio": 4.0,
+    "recommended_p": 100
+  },
+  "ku": 48000.0,
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "device": "cuda:0",
+  "dtype": "float64",
+  "p_demag": 100,
+  "protocol": {
+    "bb_maxiter": 80000,
+    "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0",
+    "eps": 0.001,
+    "stop_deg_ns": 0.01,
+    "llg_max_steps": 500
+  }
+}

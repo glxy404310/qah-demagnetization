@@ -123,7 +123,7 @@ Ni = -〈Hd,i〉 / Ms
 
 ### 第二阶段 · 形状优化（M2-0 至 M2-5）
 
-2026-12-09 完成 A–E 组主批次 67 例，2026-12-20 补齐两类阵列双支完全翻转与 1 nm 空间成核复核，[自动化审计](simulations/shape_design/analysis/integrity_audit.json) 67/67 全部通过（9,443 条 GPU 扫场记录、130 零场初态、30 OOMMF 场点、31 条 LLG 轨迹共 124,947 采样点零失败）。M2-0 以一阶段数据和解析解核对 GPU 双精度计算，掩膜、静态量与零场等 [90 项检查](simulations/shape_design/runs/m20_verify_report.json)均通过。下表 A–C 采用 2 nm 网格，翻转区按 1 mT 加密。
+2026-12-09 完成 A–E 组主批次 67 例，2026-12-20 补齐两类阵列双支完全翻转、1 nm 空间成核复核、全 10 组大网格 `p=50/100` 退磁核截断对照（[m20_all_p_check.json](simulations/shape_design/runs/m20_all_p_check.json)，最大 $|\Delta N|=2.88\times 10^{-10}$）与 Group D 统一微扰和首次局部反向加密，[自动化审计](simulations/shape_design/analysis/integrity_audit.json) 67/67 全部通过（9,473 条 GPU 扫场记录 / 9,217 实际求解点、130 零场初态、30 OOMMF 场点、31 条 LLG 轨迹共 124,947 采样点零失败）。M2-0 以一阶段数据和解析解核对 GPU 双精度计算，掩膜、静态量与零场等 [90 项检查](simulations/shape_design/runs/m20_verify_report.json)均通过。下表 A–C 采用 2 nm 网格，翻转区按 1 mT 加密。
 
 | 组别 | 主要结果 |
 |---|---|

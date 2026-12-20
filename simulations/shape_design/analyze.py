@@ -1,6 +1,7 @@
 """Analysis and publication-quality plotting for Phase 2 shape design."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -8,13 +9,14 @@ from pathlib import Path
 from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent.parent
-os.environ.setdefault("MPLCONFIGDIR", str(REPO_ROOT / ".tools" / "matplotlib-cache"))
+os.environ.setdefault("MPLCONFIGDIR", str(SCRIPT_DIR / "archive_temp" / "matplotlib-cache"))
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
+from verify_all_p_cutoff import production_meshes
 
 RUNS_DIR = SCRIPT_DIR / "runs"
 ANALYSIS_DIR = SCRIPT_DIR / "analysis"
@@ -510,6 +512,9 @@ def analyze_group_d() -> list[dict[str, Any]]:
             "shape": j["shape"],
             "Ku_1e4": j["ku"] / 1e4,
             "Mr_pos": hy["Mr_pos_over_Ms"],
+            "Mr_neg": hy["Mr_neg_over_Ms"],
+            "first_reverse_down_mT": hy["refinement"]["down"]["brackets"]["first_reverse_bracket_mT"],
+            "first_reverse_up_mT": hy["refinement"]["up"]["brackets"]["first_reverse_bracket_mT"],
             "bc_down_mT": hy["refinement"]["down"]["brackets"]["bulk_flip_bracket_mT"],
             "bc_up_mT": hy["refinement"]["up"]["brackets"]["bulk_flip_bracket_mT"],
             "Mr_abs_mz": hy["Mr_pos_abs_mz"],
@@ -589,17 +594,30 @@ def plot_group_d(rows: list[dict[str, Any]]):
     print(f"Saved {out_png}")
 
 
-M20 = RUNS_DIR / "fullflip_20261207_101705"
+def resolve_m20_dir(explicit: Path | None = None) -> Path:
+    candidates = [explicit] if explicit is not None else [
+        RUNS_DIR / "fullflip_20261207_101705", RUNS_DIR / "repro_full"]
+    for directory in candidates:
+        if (directory / "1e-8.jsonl").is_file():
+            return directory.resolve()
+    raise FileNotFoundError(
+        f"Missing M2-0 1e-8.jsonl in {', '.join(map(str, candidates))}. "
+        "Run m20_tolerance_probe.py prepare and full as described in shape_design/README.md, "
+        "then run analyze.py --m20-fullflip-dir simulations/shape_design/runs/repro_full.")
 
 
-def square_replay():
+def source_path(path: Path) -> str:
+    return (path.relative_to(SCRIPT_DIR) if path.is_relative_to(SCRIPT_DIR) else path).as_posix()
+
+
+def square_replay(m20: Path):
     """Read the archived M2-0 trajectory and derive positions from its first reversed spins."""
     import torch
 
-    traj = [json.loads(line) for line in (M20 / "1e-8.jsonl").read_text().splitlines()]
+    traj = [json.loads(line) for line in (m20 / "1e-8.jsonl").read_text().splitlines()]
     first = next(row for row in traj if row["reversed_cells"])
     bulk = next(row for row in traj if row["mean_mz"] < 0)
-    m = torch.load(M20 / f"first_reverse_{first['step']}.pt", map_location="cpu", weights_only=True).numpy()
+    m = torch.load(m20 / f"first_reverse_{first['step']}.pt", map_location="cpu", weights_only=True).numpy()
     ix, iy, _ = np.where(m[..., 2] < 0)
     if len(ix) != first["reversed_cells"]:
         raise ValueError("M2-0 first-reversal snapshot mismatch")
@@ -608,7 +626,7 @@ def square_replay():
     first["spatial_nm"] = {k + suffix: float(fn(v))
                            for k, v in (("x", x), ("y", y), ("r", radius))
                            for suffix, fn in (("_min", np.min), ("_max", np.max))}
-    final = torch.load(M20 / f"converged_{traj[-1]['step']}.pt", map_location="cpu", weights_only=True)
+    final = torch.load(m20 / f"converged_{traj[-1]['step']}.pt", map_location="cpu", weights_only=True)
     return {
         "b_target_mT": -185.,  # runs/fullflip_20261207_101705/RESULTS.md
         "snapshots": {"first_reverse": first, "bulk_flip": bulk},
@@ -619,12 +637,12 @@ def square_replay():
     }
 
 
-def spatial_summary(shape, base2, mesh1):
+def spatial_summary(shape, base2, mesh1, m20):
     nuc2 = base2["nucleation"]
     nuc2 = nuc2.get("retry_minus_1mT", nuc2)
     if shape == "ref_square":
-        source = M20
-        nuc = square_replay()
+        source = m20
+        nuc = square_replay(m20)
     else:
         source = GROUP_E_GPU_DIR / mesh1["run_id"]
         nuc = mesh1["nucleation"]
@@ -633,7 +651,7 @@ def spatial_summary(shape, base2, mesh1):
     first = nuc["snapshots"]["first_reverse"]
     flip = mesh1["hysteresis"]["refinement"]["down"]["brackets"]["first_reverse_bracket_mT"][0]
     metrics = {
-        "nuc_source_1nm": source.relative_to(SCRIPT_DIR).as_posix(),
+        "nuc_source_1nm": source_path(source),
         "llg_field_1nm_mT": nuc["b_target_mT"],
         "overdrive_1nm_mT": flip - nuc["b_target_mT"],
         "llg_field_2nm_mT": nuc2["b_target_mT"],
@@ -655,7 +673,7 @@ def spatial_summary(shape, base2, mesh1):
     return metrics
 
 
-def analyze_group_e() -> list[dict[str, Any]]:
+def analyze_group_e(m20: Path) -> list[dict[str, Any]]:
     if not GROUP_E_GPU_DIR.exists():
         return []
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
@@ -705,7 +723,7 @@ def analyze_group_e() -> list[dict[str, Any]]:
             "Hc_oommf_2nm_down": oommf_hc,
             "fb_1nm": mesh1["hysteresis"]["fallback_count"],
             "time_1nm_s": mesh1["total_elapsed_s"],
-            **spatial_summary(s, base2, mesh1),
+            **spatial_summary(s, base2, mesh1, m20),
         })
 
     (ANALYSIS_DIR / "group_e_summary.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
@@ -782,12 +800,46 @@ def plot_group_e(rows: list[dict[str, Any]]):
     print(f"Saved {out_png}")
 
 
-def audit_cases():
+def audit_p_cutoff():
+    expected = set(production_meshes())
+    report = json.loads((RUNS_DIR / "m20_all_p_check.json").read_text(encoding="utf-8"))
+    cases = report["cases"]
+    observed = {(c["shape"], c["cell_nm"], tuple(c["mesh_n"])) for c in cases}
+    if observed != expected or len(cases) != len(expected) or report["expected_count"] != len(expected):
+        raise ValueError(f"cutoff coverage: missing {expected-observed}, extra {observed-expected}")
+    if report["all_passed"] is not True or report["dtype"] != "float64" or report["device"] != "cuda:0":
+        raise ValueError("Expected all_passed=true on cuda:0 with float64")
+    for case in cases:
+        for key in ("p50", "p100"):
+            r = case[key]
+            if not (r["max_field_energy_diff"] < 1e-8 and r["trace_err"] < 1e-6
+                    and (case["kind"] != "rect" or r["analytic"]["max_abs_err"] < 1e-4)):
+                raise ValueError(f"{case['shape']} {key}: failed static checks")
+        delta = max(abs(case["p50"][f"N{a}_field"] - case["p100"][f"N{a}_field"]) for a in "xyz")
+        if not (case["passed"] and delta == case["max_abs_diff"] < 1e-9):
+            raise ValueError(f"{case['shape']}: cutoff discrepancy {delta}")
+    worst = max(c["max_abs_diff"] for c in cases)
+    if report["max_abs_diff"] != worst:
+        raise ValueError("Inconsistent maximum cutoff discrepancy")
+    return {"all_passed": True, "required": len(expected), "checked": len(cases), "max_abs_diff": worst,
+            "meshes": sorted(observed)}
+
+
+def audit_cases(m20: Path):
     """Fail on missing cases, unacceptable endpoints or non-finite physical data."""
     from collections import Counter
 
     counts = Counter()
     log = {"counts": counts, "replays_1nm": {}, "retry_minus_1mT": [], "positive_energy_steps": [], "failures": []}
+    log["m20_fullflip_dir"] = source_path(m20)
+    budgets = log["iteration_limits"] = {
+        "bb_maxiter": Counter(), "oommf_iteration_limit": Counter(),
+        "bb_exit_records": Counter(converged=0, maxiter=0, not_recorded=0), "oommf_max_iterations": 0,
+    }
+    protocol = log["group_d_protocol"] = {
+        "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0", "cases": 0,
+        "resolved_branches": 0, "seed_checked": 0, "anchors_checked": 0, "seed_drift": 0,
+    }
 
     def require(ok, label):
         if not ok:
@@ -800,10 +852,26 @@ def audit_cases():
             return all(map(finite, obj))
         return not isinstance(obj, float) or np.isfinite(obj)
 
-    def check_point(row, tol):
+    def check_point(row, tol, anchor=False):
         require(row["converged"] and row["rate_deg_ns"] <= tol, "unconverged")
         require(row["max_norm_err"] < 1e-6, "norm")
         require(row["energy_ok"] and row["energy_mnp_J"] <= row["energy_limit_mnp_J"], "energy")
+        if not anchor:
+            status = {True: "converged", False: "maxiter", None: "not_recorded"}[row.get("bb_converged")]
+            budgets["bb_exit_records"][status] += 1
+            if row["solver"] == "LLGSolver_fallback":
+                counts["GPU_LLG_fallbacks"] += 1
+
+    def check_seeds(rows, anchor=False):
+        # The rule uses the incoming state, including the turnaround at -600 mT.
+        for i in range(int(anchor), len(rows)):
+            r = rows[i]
+            prev = rows[i-1]["mean_mz"] if i else 1.0
+            b = r["b_mT"]
+            protocol["seed_checked"] += 1
+            expected = b * prev <= 0 or abs(b) <= 100.0
+            if r["seeded"] is not expected or r["eps"] != .001:
+                protocol["seed_drift"] += 1
 
     def check_trajectory(file, nuc, key="energy_mnp_J"):
         data = [json.loads(line) for line in file.read_text().splitlines()]
@@ -816,7 +884,7 @@ def audit_cases():
         delta = max(0., float(increments.max()))
         for i in np.flatnonzero(increments > 0):
             ulps = float(increments[i] / abs(np.spacing(energy[i])))
-            log["positive_energy_steps"].append(dict(path=file.relative_to(SCRIPT_DIR).as_posix(),
+            log["positive_energy_steps"].append(dict(path=source_path(file),
                 step=int(i+1), dE_J=float(increments[i]), ulps=ulps))
             require(ulps <= 2 and data[i+1]["converged"], f"LLG energy increase {delta}")
         if nuc is not None:
@@ -836,22 +904,33 @@ def audit_cases():
         files = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in d.glob("*.json")}
         require(finite(files), "nonfinite JSON")
         s = files["summary"]
+        cfg = files["config"]
+        params = cfg["protocol"]
         if root == GROUP_E_OOMMF_DIR:
+            limit = params["iteration_limit"]
+            budgets["oommf_iteration_limit"][limit] += 1
+            require(limit == 150000 and cfg["shape"] == s["shape"], "OOMMF budget")
             require(s["static"]["max_fe_diff"] < 1e-8 and s["static"]["trace_err"] < 1e-6, "static")
             for point in s["steps"]:
                 require(point["converged"] and point["independent_dm_dt_deg_ns"] <= .01
-                        and point["norm_err"] < 1e-6, "OOMMF endpoint")
+                        and point["norm_err"] < 1e-6 and point["iterations"] < limit, "OOMMF endpoint")
+                budgets["oommf_max_iterations"] = max(budgets["oommf_max_iterations"], point["iterations"])
                 counts["OOMMF_points"] += 1
             pre, post = reversed(s["down_flip_bracket_mT"])
             mz = {r["b_mT"]: r["mean_mz"] for r in s["steps"]}
             require(pre-post == 1 and mz[pre] > 0 >= mz[post] and mz[0] == s["Mr_pos_over_Ms"], "OOMMF")
             return
-        require(s["run_id"] == d.name, "run ID")
+        require(s["run_id"] == cfg["run_id"] == d.name, "run ID")
+        require(cfg["p_demag"] == s["p_demag"] and cfg["geometry"] == s["geometry"], "geometry/config")
+        require(cfg["dtype"] == "float64", "dtype")
+        budgets["bb_maxiter"][params["bb_maxiter"]] += 1
         tol = s.get("stop_deg_ns", .01)
         if root != GROUP_D_DIR:
+            require(params["bb_maxiter"] in (20000, 100000), "BB budget")
             require(all(files["static"]["checks"].values()), "static")
-            require(files["config"]["dtype"] == "float64", "dtype")
         else:
+            require(params["bb_maxiter"] == 80000 and params["seed_rule"] == protocol["seed_rule"]
+                    and params["eps"] == .001 and params["stop_deg_ns"] == tol, "Group D protocol")
             require(len(files["zero_multistate"]) == 5, "zero-state count")
             for row in files["zero_multistate"].values():
                 check_point(row, tol)
@@ -872,11 +951,25 @@ def audit_cases():
         for row in coarse:
             check_point(row, tol)
             counts["GPU_coarse"] += 1
+        if root == GROUP_D_DIR:
+            drift_before = protocol["seed_drift"]
+            check_seeds(coarse)
         for branch, sign in (("down", -1), ("up", 1)):
+            parent = coarse[:61] if branch == "down" else coarse[60:]
+            rev_key = "reversed_cells" if branch == "down" else "positive_frac"
             for step in (5, 1):
                 rows = files[f"refine_{branch}_{step}mT"]
+                if root == GROUP_D_DIR:
+                    first = next(i for i, r in enumerate(parent) if r[rev_key] > 0)
+                    bulk = next(i for i, r in enumerate(parent) if sign*r["mean_mz"] >= 0)
+                    require(first > 0 and rows[0] == parent[first-1]
+                            and sign*(rows[-1]["b_mT"] - parent[bulk]["b_mT"]) >= 0,
+                            f"{branch} {step} mT window")
+                    protocol["anchors_checked"] += 1
+                    check_seeds(rows, anchor=True)
+                    parent = rows
                 for i, row in enumerate(rows):
-                    check_point(row, tol)
+                    check_point(row, tol, anchor=i == 0)
                     require(row["b_mT"] == rows[0]["b_mT"] + sign*step*i, "field gap")
                     counts[f"GPU_{step}mT_including_anchors"] += 1
                 counts["reused_anchors"] += 1
@@ -884,6 +977,12 @@ def audit_cases():
             idx = next(i for i, r in enumerate(rows) if sign*r["mean_mz"] >= 0)
             require(idx > 0 and sorted([rows[idx-1]["b_mT"], rows[idx]["b_mT"]])
                     == br["bulk_flip_bracket_mT"], "zero crossing")
+            if root == GROUP_D_DIR:
+                first = next(i for i, r in enumerate(rows) if r[rev_key] > 0)
+                require(br["all_converged"] is True and first > 0 and first <= idx
+                        and sorted([rows[first-1]["b_mT"], rows[first]["b_mT"]])
+                        == br["first_reverse_bracket_mT"], f"{branch} first reverse")
+                protocol["resolved_branches"] += 1
             if d.name.startswith("array_"):
                 key = "reversed_frac" if branch == "down" else "positive_frac"
                 require(rows[0][key] == 0 and rows[-1][key] == 1, "incomplete array")
@@ -893,10 +992,14 @@ def audit_cases():
                     require(sorted([rows[idx-1]["b_mT"], rows[idx]["b_mT"]])
                             == br[event+"_bracket_mT"], event)
                 require(br["plateau_width_mT"] == idx - br["first_reverse_post_idx"], "plateau")
+        if root == GROUP_D_DIR:
+            require(protocol["seed_drift"] == drift_before,
+                    f"{protocol['seed_drift'] - drift_before} seed mismatches")
+            protocol["cases"] += 1
         if root == RUNS_DIR or (root == GROUP_E_GPU_DIR and s["geometry"]["cell_nm"] == 1):
             if root == GROUP_E_GPU_DIR and s["geometry"]["name"] == "ref_square":
-                check_trajectory(M20 / "1e-8.jsonl", None, "energy_J")
-                square = square_replay()
+                check_trajectory(m20 / "1e-8.jsonl", None, "energy_J")
+                square = square_replay(m20)
                 require(square["converged_sustained"] and square["final_max_norm_err"] < 1e-6, "M2-0")
                 log["replays_1nm"]["ref_square"] = square
                 return
@@ -937,6 +1040,13 @@ def audit_cases():
                 counts["passed"] += 1
             except Exception as exc:
                 log["failures"].append(f"{file.parent.name}: {exc}")
+    try:
+        log["p_cutoff"] = audit_p_cutoff()
+    except Exception as exc:
+        log["p_cutoff"] = {"all_passed": False}
+        log["failures"].append(f"m20_all_p_check.json: {exc}")
+    if protocol["cases"] != 26 or protocol["resolved_branches"] != 52 or protocol["seed_drift"]:
+        log["failures"].append("Group D protocol incomplete")
     for group, expected in zip("abcde", (7, 12, 3, 26, 4)):
         file = ANALYSIS_DIR / f"group_{group}_summary"
         table = json.loads(file.with_suffix(".json").read_text(encoding="utf-8"))
@@ -955,6 +1065,10 @@ def audit_cases():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--m20-fullflip-dir", type=Path,
+                        help="M2-0 directory with 1e-8.jsonl and snapshots (default: archive, then runs/repro_full)")
+    m20 = resolve_m20_dir(parser.parse_args().m20_fullflip_dir)
     rows_a = analyze_group_a()
     print(f"Group A rows analyzed: {len(rows_a)}")
     rows_b = analyze_group_b()
@@ -963,9 +1077,9 @@ if __name__ == "__main__":
     print(f"Group C rows analyzed: {len(rows_c)}")
     rows_d = analyze_group_d()
     print(f"Group D rows analyzed: {len(rows_d)}")
-    rows_e = analyze_group_e()
+    rows_e = analyze_group_e(m20)
     print(f"\nGroup E rows analyzed: {len(rows_e)}")
-    audit_cases()
+    audit_cases(m20)
     for r in rows_e:
         print(
             f"  {r['shape']:22s} | dNz(2->1)={r['dNz_mesh']:.2e} dMr(2->1)={r['dMr_mesh']:.2e} | "

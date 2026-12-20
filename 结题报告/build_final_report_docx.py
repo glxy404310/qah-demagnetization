@@ -108,9 +108,14 @@ def data_tables():
         energy.append([names[r['shape']], *[f'{x:+,.2f}'.replace('-', '−') for x in vals],
                        f"{r['domain_mean_abs_mz']:.5f}"])
     tables.append(matrix('形状;退磁;交换;各向异性;总差值;〈∣m<sub>z</sub>∣〉', energy))
-    rows = re.findall(r'^\| (方形|圆形|长方形) \| (0\.\d{4} / 0\.\d{4}) \| (0\.\d{4} / 0\.\d{4}) \|$',report,re.M)
-    assert len(rows) == 3
-    tables.append(matrix('形状;下降支 −185 mT;返回支 +185 mT', [[n.replace('形','片'),x,y] for n,x,y in rows]))
+    fa = load(P / 'validation/final_audit.json')
+    ref_map = {(r['shape'], r['cell_nm'], r['branch'], r['stop']): r['min_norm'] for r in fa['refined_reversal']}
+    ref_rows = []
+    for key, cn_name in names.items():
+        dn_str = f"{ref_map[key, 2, 0, .01]:.4f} / {ref_map[key, 1, 0, .01]:.4f}"
+        up_str = f"{ref_map[key, 2, 1, .01]:.4f} / {ref_map[key, 1, 1, .01]:.4f}"
+        ref_rows.append([cn_name, dn_str, up_str])
+    tables.append(matrix('形状;下降支 −185 mT;返回支 +185 mT', ref_rows))
     groups = []
     n_fields = 0
     for g, n in zip('abcde', (7, 12, 3, 26, 4)):
@@ -190,8 +195,10 @@ def data_tables():
     audit = load(Q / 'analysis/integrity_audit.json')
     counts = audit['counts']
     assert audit['status']=='PASS' and not audit['failures']
-    assert [counts[k] for k in ('passed','GPU_field_solves','GPU_zero_initializations','OOMMF_points','LLG_paths')]==[67,9187,130,30,31]
-    assert counts['GPU_field_rows']-counts['reused_anchors']==counts['GPU_field_solves']
+    assert [counts[k] for k in ('passed','GPU_field_solves','GPU_zero_initializations','OOMMF_points','LLG_paths')]==[67,9217,130,30,31]
+    assert counts['GPU_field_rows']==9473 and counts['GPU_field_rows']-counts['reused_anchors']==counts['GPU_field_solves']
+    assert audit['p_cutoff']['all_passed'] and audit['p_cutoff']['checked']==audit['p_cutoff']['required']==10
+    assert audit['group_d_protocol']['seed_drift']==0 and audit['group_d_protocol']['resolved_branches']==52
     retries = {x['shape'] for x in a+b_rows if x['llg_field_mT']==
                (x['first_rev_down_mT'] if 'first_rev_down_mT' in x else x['bc_down_mT'])[0]-1}
     assert retries==set(audit['retry_minus_1mT']) and len(retries)==5
@@ -378,7 +385,7 @@ def build():
     blocks=re.split(r'\n\s*\n',md)
     title=blocks[0].removeprefix('# ')
     assert title==MD.stem.removesuffix('_结题报告')
-    assert digest(md)=='9936ca6e4ab828fb16be32fe2da0087abc41408e01cff965c202d3ba41fcf78f', '数字有变动，请对照源数据复核正文'
+    assert digest(md)=='ca5540c752cbcc6a4b50e57c761f6b5007a6da891d17ac6f01bd118242fc8af4', '数字有变动，请对照源数据复核正文'
     doc=setup(title)
     rich(layout(doc.add_paragraph(),0,30,24,Align.LEFT),blocks[2],13,TEAL,True,True)
     p=layout(doc.add_paragraph(style='Title'),0,10,37,Align.LEFT)
@@ -448,7 +455,7 @@ def check(path,figures,md):
     assert len(doc.tables)==12 and len(doc.inline_shapes)==len(figures)==10
     assert len(paras)>80
     assert len(doc.element.xpath('.//w:vertAlign[@w:val="subscript"]'))>20
-    assert len(doc.element.xpath('.//w:hyperlink'))==14
+    assert len(doc.element.xpath('.//w:hyperlink'))==15
     assert [int(m[1]) for p in paras if (m:=re.match(r'图 (\d+)　',p.text))]==list(range(1,11))
     assert [int(m[1]) for p in paras if (m:=re.match(r'表 (\d+)　',p.text))]==list(range(1,12))
     assert all(Cm(14.5)<=x.width<=Cm(15.5) for x in doc.inline_shapes)

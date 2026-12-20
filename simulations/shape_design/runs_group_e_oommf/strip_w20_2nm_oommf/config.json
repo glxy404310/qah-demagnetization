@@ -1,0 +1,8 @@
+{
+  "shape": "strip_w20",
+  "solver": "OOMMF 2.0b0",
+  "source": "Backfilled from 13 input.mif files (stage and total iteration limits)",
+  "protocol": {
+    "iteration_limit": 150000
+  }
+}

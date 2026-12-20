@@ -26,7 +26,8 @@
     "implementation": "simulations/shape_design/geometries.py:default_demag_p",
     "max_mesh_dimension_cells_le_256": 100,
     "max_mesh_dimension_cells_gt_256": 50,
-    "verification": "simulations/shape_design/runs/m20_strip_p_check.json"
+    "verification": "simulations/shape_design/runs/m20_all_p_check.json",
+    "strip_verification": "simulations/shape_design/runs/m20_strip_p_check.json"
   },
   "cross_validation": {
     "solver": "OOMMF 2.0b0",

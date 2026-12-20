@@ -161,7 +161,8 @@ def relax_point(
 
     sync()
     t0 = time.perf_counter()
-    mnp.MinimizerBB(terms).minimize(state, maxiter=bb_maxiter, dm_tol=0.5 * stop_deg_ns / RATE_SCALE)
+    bb_converged = mnp.MinimizerBB(terms).minimize(
+        state, maxiter=bb_maxiter, dm_tol=0.5 * stop_deg_ns / RATE_SCALE)
     sync()
     bb_s = time.perf_counter() - t0
 
@@ -214,6 +215,7 @@ def relax_point(
         "rate_ok": bool(met["rate_deg_ns"] <= stop_deg_ns),
         "elapsed_s": total_s,
         "bb_elapsed_s": bb_s,
+        "bb_converged": bb_converged,
         "fallback_steps": fallback_steps,
     })
     return met
@@ -337,6 +339,7 @@ def _run_field_sequence(
     eps: float,
     stop_deg_ns: float,
     keep_states: bool = True,
+    bb_maxiter: int = 100000,
 ) -> tuple[list[dict[str, Any]], list[torch.Tensor | None]]:
     """Run sequential field sweep, stopping immediately if a field point fails convergence."""
     rows: list[dict[str, Any]] = []
@@ -344,7 +347,7 @@ def _run_field_sequence(
     for idx, b_mT in enumerate(fields_mT):
         seeded = apply_seeded_perturbation(state, mask, b_mT, eps)
         ext.h = [0.0, 0.0, b_mT * 1e-3 / MU0]
-        met = relax_point(state, terms, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns)
+        met = relax_point(state, terms, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns, bb_maxiter=bb_maxiter)
         row = {"idx": idx, "branch": branch, "b_mT": float(b_mT), "seeded": seeded, "eps": eps}
         row.update(met)
         rows.append(row)
@@ -598,6 +601,7 @@ def run_case(
     out_root: Path = SCRIPT_DIR / "runs",
     run_id: str | None = None,
     force: bool = False,
+    bb_maxiter: int = 100000,
 ) -> dict[str, Any]:
     """Execute a complete Phase 2 case and write auditable artifacts."""
     logging.disable(logging.INFO)
@@ -640,7 +644,7 @@ def run_case(
         "protocol": {
             "stop_deg_ns": stop_deg_ns,
             "eps": eps,
-            "bb_maxiter": 100000,
+            "bb_maxiter": bb_maxiter,
             "llg_atol": LLG_ATOL,
             "llg_rtol": LLG_RTOL,
             "llg_dt_s": LLG_DT_S,
@@ -707,12 +711,12 @@ def run_case(
 
     down_rows, down_states = _run_field_sequence(
         state, ext, terms, mask, meta["volume_m3"], ku, down_fields, "down",
-        eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True,
+        eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True, bb_maxiter=bb_maxiter,
     )
     if down_rows and down_rows[-1]["converged"]:
         up_rows, up_states = _run_field_sequence(
             state, ext, terms, mask, meta["volume_m3"], ku, up_fields, "up",
-            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True,
+            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True, bb_maxiter=bb_maxiter,
         )
     else:
         up_rows, up_states = [], []
@@ -771,7 +775,7 @@ def run_case(
         f5 = _aranged_fields(b0, b1, 5.0)
         r5, s5 = _run_field_sequence(
             state, ext, terms, mask, meta["volume_m3"], ku, f5, f"{branch}_5mT",
-            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True,
+            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True, bb_maxiter=bb_maxiter,
         )
         full5_rows = [seq_rows[i0]] + r5
         full5_states = [st0] + s5
@@ -795,7 +799,7 @@ def run_case(
         f1 = _aranged_fields(b5_0, b5_1, 1.0)
         r1, s1 = _run_field_sequence(
             state, ext, terms, mask, meta["volume_m3"], ku, f1, f"{branch}_1mT",
-            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True,
+            eps=eps, stop_deg_ns=stop_deg_ns, keep_states=True, bb_maxiter=bb_maxiter,
         )
         full1_rows = [full5_rows[j0]] + r1
         full1_states = [st5_0] + s1
@@ -906,6 +910,7 @@ def main():
     parser.add_argument("--stop-deg-ns", type=float, default=0.01)
     parser.add_argument("--eps", type=float, default=1e-3)
     parser.add_argument("--mode", choices=["static", "hysteresis", "full"], default="full")
+    parser.add_argument("--bb-maxiter", type=int, choices=(20000, 100000), default=100000)
     parser.add_argument("--p-demag", type=int, default=None)
     parser.add_argument("--out-root", type=Path, default=SCRIPT_DIR / "runs")
     parser.add_argument("--force", action="store_true")
@@ -922,6 +927,7 @@ def main():
             p_demag=args.p_demag,
             out_root=args.out_root,
             force=args.force,
+            bb_maxiter=args.bb_maxiter,
         )
 
 

@@ -23,6 +23,7 @@ from analyze import ovf, table  # noqa: E402
 MU0 = 4.0 * math.pi * 1e-7
 MS, A_EX, KU, ALPHA, GAMMA_G = 3e5, 5e-12, 8e4, 0.5, 2.21e5
 OUT_ROOT = SCRIPT_DIR / "runs_group_e_oommf"
+ITERATION_LIMIT = 150000
 
 
 def oommf_geometry(shape: str, cell_nm: float = 2.0) -> tuple[dict[str, Any], np.ndarray, str]:
@@ -91,7 +92,7 @@ def make_mif(
     *,
     static: bool,
     stop: float = 0.01,
-    iteration_limit: int = 150000,
+    iteration_limit: int = ITERATION_LIMIT,
 ) -> str:
     c = g["cell_nm"] * 1e-9
     ms_block = (
@@ -198,7 +199,7 @@ def run_single_oommf(
         "wall_s": res["wall_seconds"],
         "iterations": iters,
         "independent_dm_dt_deg_ns": rhs_rate,
-        "converged": bool(static or (rhs_rate <= stop * 1.00001 and iters < 150000)),
+        "converged": bool(static or (rhs_rate <= stop * 1.00001 and iters < ITERATION_LIMIT)),
         "norm_err": norm_err,
         "mean_m": m_mag.mean(axis=0).tolist(),
         "mean_mz": float(m_mag[:, 2].mean()),
@@ -277,6 +278,9 @@ def verify_shape_oommf(shape: str, b_bracket_center_mT: float, eps: float = 1e-3
         "down_flip_bracket_mT": bracket,
         "steps": steps,
     }
+    config = {"shape": shape, "solver": summary["solver"], "source": "run_group_e_oommf.py",
+              "protocol": {"iteration_limit": ITERATION_LIMIT}}
+    (out_dir / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"[DONE OOMMF] {shape} | Nz={static_res['Nz_field']:.9f} | Mr+={summary['Mr_pos_over_Ms']} | down_bracket={bracket}", flush=True)
     return summary

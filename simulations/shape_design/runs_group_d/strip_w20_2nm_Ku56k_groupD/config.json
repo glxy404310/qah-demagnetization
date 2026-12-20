@@ -1,0 +1,50 @@
+{
+  "run_id": "strip_w20_2nm_Ku56k_groupD",
+  "geometry": {
+    "name": "strip_w20",
+    "group": "A",
+    "kind": "rect",
+    "description": "Equal-area narrowest strip 2000x20x4 nm",
+    "params": {
+      "lx_nm": 2000.0,
+      "ly_nm": 20.0
+    },
+    "box_nm": [
+      2000.0,
+      20.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      1000,
+      10,
+      2
+    ],
+    "origin_nm": [
+      -1000.0,
+      -10.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 20.0,
+    "width_over_thickness": 5.0,
+    "width_over_lex": 2.126944621056223,
+    "aspect_ratio": 100.0,
+    "recommended_p": 50
+  },
+  "ku": 56000.0,
+  "p_demag": 50,
+  "source": "Sweep protocol reconstructed from run_group_d.py and field records. Historical BB exits and zero-state budgets were not logged.",
+  "dtype": "float64",
+  "protocol": {
+    "bb_maxiter": 80000,
+    "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0",
+    "eps": 0.001,
+    "stop_deg_ns": 0.01
+  }
+}

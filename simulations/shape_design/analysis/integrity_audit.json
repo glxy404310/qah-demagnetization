@@ -4,14 +4,15 @@
     "GPU_coarse": 7744,
     "GPU_5mT_including_anchors": 696,
     "reused_anchors": 256,
-    "GPU_1mT_including_anchors": 1003,
+    "GPU_1mT_including_anchors": 1033,
     "LLG_paths": 31,
     "LLG_samples": 124947,
     "passed": 67,
+    "GPU_LLG_fallbacks": 7,
     "GPU_zero_initializations": 130,
     "OOMMF_points": 30,
-    "GPU_field_rows": 9443,
-    "GPU_field_solves": 9187
+    "GPU_field_rows": 9473,
+    "GPU_field_solves": 9217
   },
   "replays_1nm": {
     "hallbar_narrow_probe": {
@@ -430,5 +431,128 @@
     }
   ],
   "failures": [],
+  "m20_fullflip_dir": "runs/fullflip_20261207_101705",
+  "iteration_limits": {
+    "bb_maxiter": {
+      "20000": 35,
+      "80000": 26,
+      "100000": 3
+    },
+    "oommf_iteration_limit": {
+      "150000": 3
+    },
+    "bb_exit_records": {
+      "converged": 918,
+      "maxiter": 0,
+      "not_recorded": 8429
+    },
+    "oommf_max_iterations": 69147
+  },
+  "group_d_protocol": {
+    "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0",
+    "cases": 26,
+    "resolved_branches": 52,
+    "seed_checked": 3668,
+    "anchors_checked": 104,
+    "seed_drift": 0
+  },
+  "p_cutoff": {
+    "all_passed": true,
+    "required": 10,
+    "checked": 10,
+    "max_abs_diff": 2.881585352276783e-10,
+    "meshes": [
+      [
+        "hallbar_fillet",
+        2.0,
+        [
+          278,
+          85,
+          2
+        ]
+      ],
+      [
+        "hallbar_narrow_probe",
+        1.0,
+        [
+          698,
+          170,
+          4
+        ]
+      ],
+      [
+        "hallbar_narrow_probe",
+        2.0,
+        [
+          349,
+          85,
+          2
+        ]
+      ],
+      [
+        "hallbar_sharp",
+        2.0,
+        [
+          280,
+          85,
+          2
+        ]
+      ],
+      [
+        "ring_w40",
+        1.0,
+        [
+          364,
+          364,
+          4
+        ]
+      ],
+      [
+        "strip_w20",
+        1.0,
+        [
+          2000,
+          20,
+          4
+        ]
+      ],
+      [
+        "strip_w20",
+        2.0,
+        [
+          1000,
+          10,
+          2
+        ]
+      ],
+      [
+        "strip_w32",
+        2.0,
+        [
+          625,
+          16,
+          2
+        ]
+      ],
+      [
+        "strip_w40",
+        2.0,
+        [
+          500,
+          20,
+          2
+        ]
+      ],
+      [
+        "strip_w50",
+        2.0,
+        [
+          400,
+          25,
+          2
+        ]
+      ]
+    ]
+  },
   "status": "PASS"
 }

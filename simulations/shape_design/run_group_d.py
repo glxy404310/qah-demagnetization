@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("TORCH_COMPILE_DISABLE", "1")
+os.environ["TORCH_COMPILE_DISABLE"] = "1"
 
 import numpy as np
 import torch
@@ -43,6 +43,10 @@ from runner import (  # noqa: E402
     _run_field_sequence,
     relax_point,
 )
+
+
+BB_MAXITER = 80000
+SEED_RULE = "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0"
 
 
 def make_zero_initial_states(
@@ -126,7 +130,7 @@ def _run_group_d_sequence(
             m_new[mask] = spins
             state.m = m_new
         ext.h = [0.0, 0.0, b_mT * 1e-3 / MU0]
-        met = relax_point(state, terms, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns, bb_maxiter=80000, llg_max_steps=500)
+        met = relax_point(state, terms, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns, bb_maxiter=BB_MAXITER, llg_max_steps=500)
         row = {"idx": idx, "branch": branch, "b_mT": float(b_mT), "seeded": need_seed, "eps": eps}
         row.update(met)
         rows.append(row)
@@ -138,15 +142,12 @@ def _run_group_d_sequence(
 
 
 def _weak_ku_transition_window(rows: list[dict[str, Any]], branch: str) -> tuple[int, int] | None:
-    """Find the exact coarse zero-crossing bracket [i0, i1] for 5 mT -> 1 mT coercivity refinement."""
-    if not rows or not all(r["converged"] for r in rows):
+    """Keep the last unreversed anchor through the first mean-mz crossing at either scale."""
+    br = _extract_brackets(rows, branch)
+    start, end = br["first_reverse_pre_idx"], br["bulk_flip_post_idx"]
+    if start is None or end is None:
         return None
-    for i in range(1, len(rows)):
-        if branch == "down" and rows[i - 1]["mean_mz"] > 0.0 and rows[i]["mean_mz"] <= 0.0:
-            return i - 1, i
-        if branch == "up" and rows[i - 1]["mean_mz"] < 0.0 and rows[i]["mean_mz"] >= 0.0:
-            return i - 1, i
-    return None
+    return min(start, br["bulk_flip_pre_idx"]), max(end, br["first_reverse_post_idx"])
 
 
 def run_group_d_point(
@@ -169,10 +170,18 @@ def run_group_d_point(
         return json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    state, mask, meta = build_state(shape, cell_nm=cell_nm, ku=ku)
+    state, mask, meta = build_state(shape, cell_nm=cell_nm, ku=ku, device="cuda:0", dtype=torch.float64)
     nx, ny, nz = meta["mesh_n"]
     p_use = default_demag_p(nx, ny, nz)
     vol_m3 = meta["volume_m3"]
+    config = {
+        "run_id": run_id, "source": "run_group_d.py", "geometry": meta, "ku": ku,
+        "gpu": torch.cuda.get_device_name(0), "device": str(mask.device), "dtype": "float64",
+        "p_demag": p_use,
+        "protocol": {"bb_maxiter": BB_MAXITER, "seed_rule": SEED_RULE, "eps": eps,
+                     "stop_deg_ns": stop_deg_ns, "llg_max_steps": 500},
+    }
+    (out_dir / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
     demag = mnp.DemagField(p=p_use)
     exch = mnp.ExchangeField()
@@ -202,7 +211,7 @@ def run_group_d_point(
 
         for iname, m_init in init_states.items():
             state.m = m_init.clone()
-            met = relax_point(state, terms_zero, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns, bb_maxiter=80000, llg_max_steps=500)
+            met = relax_point(state, terms_zero, mask, vol_m3, ku, stop_deg_ns=stop_deg_ns, bb_maxiter=BB_MAXITER, llg_max_steps=500)
             met["energy_density_J_m3"] = met["energy_oommf_J"] / vol_m3
             zero_results[iname] = met
             if met["converged"] and met["energy_oommf_J"] < lowest_energy:
@@ -286,13 +295,11 @@ def run_group_d_point(
         (out_dir / f"refine_{branch}_5mT.json").write_text(json.dumps(full5_rows, indent=2), encoding="utf-8")
         fallback_count += sum(1 for r in r5 if r["solver"] != "MinimizerBB")
 
-        # Locate 5 mT zero-crossing bracket for 1 mT refinement
-        br5 = _extract_brackets(full5_rows, branch)
-        j0 = br5["bulk_flip_pre_idx"]
-        j1 = br5["bulk_flip_post_idx"]
-        if j0 is None or j1 is None:
-            refine_results[branch] = {"status": "5mT_no_zero_crossing", "window_coarse_mT": [b0, b1]}
+        win5 = _weak_ku_transition_window(full5_rows, branch)
+        if win5 is None:
+            refine_results[branch] = {"status": "5mT_unresolved", "window_coarse_mT": [b0, b1]}
             continue
+        j0, j1 = win5
 
         b5_0, b5_1 = full5_rows[j0]["b_mT"], full5_rows[j1]["b_mT"]
         st5_0 = full5_states[j0]
@@ -309,7 +316,7 @@ def run_group_d_point(
 
         br1 = _extract_brackets(full1_rows, branch)
         refine_results[branch] = {
-            "status": "resolved" if br1["bulk_flip_bracket_mT"] is not None else "1mT_unresolved",
+            "status": "resolved" if br1["bulk_flip_bracket_mT"] and br1["first_reverse_bracket_mT"] else "1mT_unresolved",
             "window_coarse_mT": [b0, b1],
             "window_5mT": [b5_0, b5_1],
             "brackets": br1,
@@ -363,6 +370,8 @@ def run_group_d_point(
         "total_elapsed_s": elapsed,
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    if any(result["status"] != "resolved" for result in refine_results.values()):
+        raise RuntimeError(f"{run_id} unresolved refinement: {refine_results}")
     mr_p = r_rem_pos["mean_mz"] if r_rem_pos else float("nan")
     print(
         f"[DONE Group D] {run_id} | Mr+={mr_p:+.6f} | Hc={hc_summary['Hc_bracket_mT'] if hc_summary else None} mT "

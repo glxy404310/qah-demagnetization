@@ -1,0 +1,51 @@
+{
+  "run_id": "ring_w40_2nm_Ku52k_groupD",
+  "geometry": {
+    "name": "ring_w40",
+    "group": "B",
+    "kind": "ring",
+    "description": "Equal-area ring (R_in=140.05 nm [+0.05 nm lattice-resonance offset], R_out=179.85 nm, w~39.8 nm)",
+    "params": {
+      "r_in_nm": 140.05,
+      "r_out_nm": 179.85104377609719,
+      "r_in_nominal_nm": 140.0
+    },
+    "box_nm": [
+      364.0,
+      364.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      182,
+      182,
+      2
+    ],
+    "origin_nm": [
+      -182.0,
+      -182.0,
+      0.0
+    ],
+    "mag_cells_2d": 10016,
+    "mag_cells_3d": 20032,
+    "area_nm2": 40064.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0016,
+    "volume_m3": 1.6025600000000004e-22,
+    "min_width_nm": 39.801043776097174,
+    "width_over_thickness": 9.950260944024294,
+    "width_over_lex": 4.232730798599658,
+    "aspect_ratio": null,
+    "recommended_p": 100
+  },
+  "ku": 52000.0,
+  "p_demag": 100,
+  "source": "Sweep protocol reconstructed from run_group_d.py and field records. Historical BB exits and zero-state budgets were not logged.",
+  "dtype": "float64",
+  "protocol": {
+    "bb_maxiter": 80000,
+    "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0",
+    "eps": 0.001,
+    "stop_deg_ns": 0.01
+  }
+}

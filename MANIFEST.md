@@ -4,14 +4,14 @@
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
-| 2026-11-13 19:03:22 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261113_190322.md | implementation | 仿真执行计划版本：文件依据、模型、实验矩阵、验收与预算 |
+| 2026-11-13 19:03:22 | /experiment-plan | refine-logs/archive/EXPERIMENT_PLAN_20261113_190322.md | implementation | 仿真执行计划版本：文件依据、模型、实验矩阵、验收与预算 |
 | 2026-11-13 19:03:22 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | 执行计划最新副本 |
-| 2026-11-13 19:03:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261113_190322.md | implementation | 实验任务组、依赖与规划时状态 |
+| 2026-11-13 19:03:22 | /experiment-plan | refine-logs/archive/EXPERIMENT_TRACKER_20261113_190322.md | implementation | 实验任务组、依赖与规划时状态 |
 | 2026-11-13 19:03:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | 实验追踪表最新副本 |
 | 2026-11-13 19:03:22 | /experiment-plan | README.md | implementation | 新增后续仿真规划入口；标注尚未启动新实验 |
-| 2026-11-13 19:22:02 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_192202.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:22:02 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_192202.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:22:02 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 19:22:59 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_192259.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:22:59 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_192259.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:22:59 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:22:59 | /run-experiment | simulations/shape_comparison/env-spec.json | implementation | 环境、执行工具、验证或阶段性结果 |
 | 2026-11-13 19:22:59 | /run-experiment | simulations/shape_comparison/requirements.txt | implementation | 环境、执行工具、验证或阶段性结果 |
@@ -34,13 +34,13 @@
 | 2026-11-13 19:22:59 | /run-experiment | simulations/shape_comparison/analysis/zero_states.csv | implementation | 环境、执行工具、验证或阶段性结果 |
 | 2026-11-13 19:22:59 | /run-experiment | simulations/shape_comparison/figures/demag_comparison.png | implementation | 环境、执行工具、验证或阶段性结果 |
 | 2026-11-13 19:22:59 | /run-experiment | simulations/shape_comparison/figures/zero_states.png | implementation | 环境、执行工具、验证或阶段性结果 |
-| 2026-11-13 19:28:20 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_192820.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:28:20 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_192820.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:28:20 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 19:32:35 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_193235.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:32:35 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_193235.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:32:35 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 19:36:59 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_193659.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:36:59 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_193659.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:36:59 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 19:39:20 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_193920.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 19:39:20 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_193920.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:39:20 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 19:45:55 | /run-experiment | simulations/shape_comparison/audit_outputs.py | implementation | 输出审计、翻转过程与阶段图表 |
 | 2026-11-13 19:45:55 | /run-experiment | simulations/shape_comparison/progress.py | implementation | 输出审计、翻转过程与阶段图表 |
@@ -53,20 +53,20 @@
 | 2026-11-13 19:45:55 | /run-experiment | simulations/shape_comparison/figures/reversal_states.png | implementation | 输出审计、翻转过程与阶段图表 |
 | 2026-11-13 19:45:55 | /run-experiment | simulations/shape_comparison/figures/reversal_trajectory.png | implementation | 输出审计、翻转过程与阶段图表 |
 | 2026-11-13 19:45:55 | /run-experiment | simulations/shape_comparison/figures/energy_components.png | implementation | 输出审计、翻转过程与阶段图表 |
-| 2026-11-13 20:01:25 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_200125.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 20:01:25 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_200125.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 20:01:25 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 21:50:01 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_215001.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 21:50:01 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_215001.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 21:50:01 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-13 21:58:35 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261113_215835.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-13 21:58:35 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261113_215835.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-13 21:58:35 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-14 00:28:47 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261114_002847.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-14 00:28:47 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261114_002847.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-14 00:28:47 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-14 12:15:53 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261114_121553.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-14 12:15:53 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261114_121553.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-14 12:15:53 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-18 | 进度与后续规划 | refine-logs/PROGRESS_AND_NEXT_STEPS_20261118.md | documentation | 汇总已验证成果、暂停位置、P0–P4 执行步骤、验收门槛及交付清单；未启动计算 |
-| 2026-11-18 19:15:30 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261118_191530.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-18 | 进度与后续规划 | refine-logs/archive/PROGRESS_AND_NEXT_STEPS_20261118.md | documentation | 汇总已验证成果、暂停位置、P0–P4 执行步骤、验收门槛及交付清单；未启动计算 |
+| 2026-11-18 19:15:30 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261118_191530.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-18 19:15:30 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
-| 2026-11-21 16:25:08 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261121_162508.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-21 16:25:08 | /run-experiment | refine-logs/archive/EXPERIMENT_TRACKER_20261121_162508.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-21 16:25:08 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-24 | GPU 基准校验 | simulations/shape_design/benchmark_magnumnp.py | phase2-prep | RTX 5070 magnum.np 2.2.0 双精度对标 OOMMF 基准脚本与结果 |
 | 2026-11-24 | 二阶段规划 | refine-logs/PHASE2_DESIGN_PLAN.md | phase2-plan | 二阶段形状优化设计方案（窄条宽度扫描、阵列/圆环/开槽、Hall bar 拐角、弱 Ku 临界区与交叉验收）；未启动批量计算 |
@@ -100,10 +100,12 @@
 | 2026-12-20 | 二阶段复现 | simulations/shape_design/README.md | documentation | 二阶段独立复算命令、数据依赖和图表入口 |
 | 2026-12-20 | 二阶段复现 | simulations/shape_design/env-spec.json | documentation | 本机 GPU、双精度计算、截断策略与 CPU 交叉接口 |
 | 2026-12-20 | 二阶段复现 | simulations/shape_design/requirements-gpu.txt | documentation | 本机 GPU 虚拟环境 pip freeze 版本清单 |
-| 2026-12-20 | 二阶段审计 | simulations/shape_design/analysis/integrity_audit.json | phase2-results | 67 组正式算例、9,443 扫场记录、130 零场初态、30 OOMMF 点及 31 条 LLG 轨迹全量完整性审计 |
+| 2026-12-20 | 二阶段补充脚本 | simulations/shape_design/verify_all_p_cutoff.py | implementation | 全部 10 种大网格 p=50 与 p=100 三轴静态退磁核对照脚本 |
+| 2026-12-20 | 二阶段验证 | simulations/shape_design/runs/m20_all_p_check.json | phase2-results | 全部 10 种大网格退磁核截断对照记录（10/10 通过，最大差 2.882e-10） |
+| 2026-12-20 | 二阶段审计 | simulations/shape_design/analysis/integrity_audit.json | phase2-results | 67 组正式算例、9,473 扫场记录（9,217 求解点）、130 零场初态、30 OOMMF 点、31 条 LLG 轨迹及 10/10 截断与 Group D 0 漂移全量完整性审计 |
 | 2026-12-20 | 结题报告 | 结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.md | final-deliverable | 整合理论、一阶段与二阶段的完整版课程结题报告（Markdown，含 10 张高清图与 12 张表） |
 | 2026-12-20 | 结题报告 | 结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.docx | final-deliverable | 完整版课程结题报告 Word 正式版（数据断言脚本排版） |
-| 2026-12-20 | 结题报告 | 结题报告/build_final_report_docx.py | final-deliverable | 结题报告 Word 构建与 1,328 字段数据核对脚本 |
+| 2026-12-20 | 结题报告 | 结题报告/build_final_report_docx.py | final-deliverable | 结题报告 Word 构建与 1,406 字段数据核对脚本 |
 | 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩_20261220.pptx | final-deliverable | 一+二阶段完整版结题答辩 PPT（12 页正片 + 4 页备份，含逐页备注） |
 | 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.md | final-deliverable | 13 分钟结题答辩完整讲稿、速记卡与 8 题问答（Markdown） |
 | 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.docx | final-deliverable | 结题答辩完整讲稿 Word 打印版 |
