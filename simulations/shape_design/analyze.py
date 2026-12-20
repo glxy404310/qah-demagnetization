@@ -835,6 +835,10 @@ def audit_cases(m20: Path):
     budgets = log["iteration_limits"] = {
         "bb_maxiter": Counter(), "oommf_iteration_limit": Counter(),
         "bb_exit_records": Counter(converged=0, maxiter=0, not_recorded=0), "oommf_max_iterations": 0,
+        "array_extension_bb_maxiter": {
+            "script": "extend_array_4x200x50.py", "default_bb_maxiter": 100000,
+            "cases": 0, "branches": 0, "appended_points": 0,
+        },
     }
     protocol = log["group_d_protocol"] = {
         "seed_rule": "b_mT * mean_mz <= 0 or abs(b_mT) <= 100.0", "cases": 0,
@@ -986,6 +990,19 @@ def audit_cases(m20: Path):
             if d.name.startswith("array_"):
                 key = "reversed_frac" if branch == "down" else "positive_frac"
                 require(rows[0][key] == 0 and rows[-1][key] == 1, "incomplete array")
+                w5 = s["hysteresis"]["refinement"][branch]["window_5mT"]
+                lo5, hi5 = min(w5), max(w5)
+                extra_pts = sum(1 for r in rows if r["b_mT"] < lo5 or r["b_mT"] > hi5)
+                if extra_pts:
+                    ext_info = budgets["array_extension_bb_maxiter"]
+                    ext_info["branches"] += 1
+                    ext_info["appended_points"] += extra_pts
+                    if branch == "down" or not any(
+                        r["b_mT"] < min(s["hysteresis"]["refinement"]["down"]["window_5mT"])
+                        or r["b_mT"] > max(s["hysteresis"]["refinement"]["down"]["window_5mT"])
+                        for r in files["refine_down_1mT"]
+                    ):
+                        ext_info["cases"] += 1
                 for event, cutoff in (("first_reverse", 0.), ("full_flip", .999)):
                     idx = next(i for i, r in enumerate(rows) if
                                (r[key] >= cutoff and sign*r["mean_mz"] >= cutoff if cutoff else r[key] > 0))

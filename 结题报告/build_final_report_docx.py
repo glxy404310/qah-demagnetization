@@ -385,7 +385,7 @@ def build():
     blocks=re.split(r'\n\s*\n',md)
     title=blocks[0].removeprefix('# ')
     assert title==MD.stem.removesuffix('_结题报告')
-    assert digest(md)=='ca5540c752cbcc6a4b50e57c761f6b5007a6da891d17ac6f01bd118242fc8af4', '数字有变动，请对照源数据复核正文'
+    assert digest(md)=='5923bf8588451f342149d5c3f2864e7d312129729c5451f5eeb600c4bdd8cb25', '数字有变动，请对照源数据复核正文'
     doc=setup(title)
     rich(layout(doc.add_paragraph(),0,30,24,Align.LEFT),blocks[2],13,TEAL,True,True)
     p=layout(doc.add_paragraph(style='Title'),0,10,37,Align.LEFT)
