@@ -1,10 +1,8 @@
 # 基于微磁学模拟探讨量子反常霍尔效应的退磁场效应
 
-本项目为电磁学课程项目，围绕铁磁薄膜的退磁场与磁畴结构，研究几何形状对面外磁化稳定性的影响，并讨论其对量子反常霍尔效应（QAH）器件设计的启示。
+本电磁学课程项目用微磁学模拟研究薄膜形状对面外磁化稳定性的影响，并讨论对量子反常霍尔效应（QAH）器件几何设计的启示。模拟采用理想化材料参数，未计算电子输运。
 
-项目按照 **理论学习 → 模拟实验 → 数据分析 → 总结与优化** 的顺序开展。
-
-2026-11-13 已按 [仿真执行计划](refine-logs/EXPERIMENT_PLAN.md) 完成环境与基准复核、三形状静态退磁场、24 组多初态零场弛豫，以及三条 2 nm 完整磁滞回线（363 个场点）和代表翻转过程快照。翻转区加密、扰动敏感性及 1 nm 复核继续推进，见 [运行说明与状态](simulations/shape_comparison/README.md)、[阶段结果](simulations/shape_comparison/RESULTS.md) 和 [实验追踪表](refine-logs/EXPERIMENT_TRACKER.md)。
+[第一阶段](simulations/shape_comparison/RESULTS.md)发现，三种等面积基础形状的平均退磁因子不同，但 5 mT 步长下翻转场落在同一区间。[第二阶段](simulations/shape_design/DESIGN_RESULTS.md)进一步改变条带宽度、连通方式和探针几何。在基准材料参数下，等面积矩形的短边从 200 nm 缩至 20 nm 时，矫顽场区间从 180–181 mT 升至 231–232 mT。两个阶段的必做实验与数值验收均已完成。
 
 ## 1. 项目目标
 
@@ -113,20 +111,35 @@ Ni = -〈Hd,i〉 / Ms
 
 所需基础：电磁学与凝聚态物理入门知识、微磁学模拟基础，以及数据处理和绘图能力。
 
-## 9. 当前进展（2026-11-08）
+## 9. 当前进展（2026-12-20）
 
-- **理论准备：已整理完成。**
-- **基准模拟：已跑通并通过校验。** 200×200×4 nm 方形薄膜，教学参数；固定 x/y/z 均匀磁化测退磁因子；近面外初态的零场弛豫；2 nm→1 nm 网格复核及收敛阈值收紧检查。
-- **主要结果：** Nx=Ny≈0.029568913，Nz≈0.940862174；2 nm 网格弛豫后平均 mz≈0.999999847。此算例未经历外场饱和与撤场，不将该数值称为磁滞剩磁。
-- **后续：** 补充多初态与饱和撤场过程，再比较等面积、等厚度的方形、圆形和长方形，最后做磁滞与翻转区间收敛。
+[理论学习资料](理论学习资料/0-阅读指南.md)涵盖退磁场、能量竞争、LLG 方程和 QAH 背景。[方形基准](simulations/baseline/README.md)的 9 组算例通过 50 项数值核对，200 × 200 × 4 nm 薄膜的 $N_z≈0.940862174$。
 
-输入脚本、原始场文件、验证记录和复现方法见 [simulations/baseline](simulations/baseline/README.md)。
+### 第一阶段 · 三种基础形状（P0–P4）
+
+2026-11-21 完成 OOMMF 2.0b0 验收。方形、圆形和 4∶1 长方形的目标面积均为 40,000 nm²，厚度均为 4 nm。完成 24 组多初态零场弛豫、2 nm 与 1 nm 网格共 726 个回线场点，以及翻转区加密和阈值复核。共核验 488 个目录，82 项汇总检查和 3,118 项输出审计均通过。
+
+1 nm 网格下，全片 $N_z$ 依次为圆形 0.9443、方形 0.9409、长方形 0.9292。圆形与长方形的平均退磁场相差 5.70 mT，两者在中心核心区的场差缩小至 3.27 mT。2 nm 空间重放显示翻转从中心附近开始。两网格的 12 条支路在两档停止阈值下均落在 **180–185 mT**，5 mT 步长无法区分三者。撤场后的面外剩磁绝对值均超过饱和值的 0.999999 倍。
+
+### 第二阶段 · 形状优化（M2-0 至 M2-5）
+
+2026-12-09 完成 A–E 组主批次 67 例，2026-12-20 补齐两类阵列双支完全翻转与 1 nm 空间成核复核，[自动化审计](simulations/shape_design/analysis/integrity_audit.json) 67/67 全部通过（9,443 条 GPU 扫场记录、130 零场初态、30 OOMMF 场点、31 条 LLG 轨迹共 124,947 采样点零失败）。M2-0 以一阶段数据和解析解核对 GPU 双精度计算，掩膜、静态量与零场等 [90 项检查](simulations/shape_design/runs/m20_verify_report.json)均通过。下表 A–C 采用 2 nm 网格，翻转区按 1 mT 加密。
+
+| 组别 | 主要结果 |
+|---|---|
+| [A · 宽度](simulations/shape_design/analysis/group_a_summary.csv)（7 例） | 等面积矩形短边从 200 nm 缩至 20 nm，核心区 $N_z$ 从 0.98195 降至 0.83505，矫顽场区间单调升高，首尾相差 51 mT。 |
+| [B · 阵列与连通结构](simulations/shape_design/analysis/group_b_summary.csv)（12 例） | 约 40 nm 宽圆环为 207–208 mT（较实心圆 +27 mT），紧凑开槽膜为 202–203 mT。4 条 50 nm 阵列呈两步翻转、5 条 20 nm 阵列呈三步翻转：间隙越窄，内条首次反向越提前（5 条相对孤立单条降 16→3 mT），外条受已翻内条杂散场保护越推迟（5 条完全翻转达 265–266→237–238 mT，4 条达 223–224→207–208 mT）。 |
+| [C · Hall bar](simulations/shape_design/analysis/group_c_summary.csv)（3 例） | 直角与圆角均为 195–196 mT。探针颈宽从 50 nm 缩至 20 nm 后，交叉区相对沟道的退磁场幅值差由 6.91–7.16 mT 降至 3.97 mT，矫顽场为 196–197 mT，均在主沟道中段起核。 |
+| [D · 弱各向异性](simulations/shape_design/analysis/group_d_summary.csv)（26 例） | $K_u=5.2×10^4$ J/m³ 时，方形和 4∶1 长方形的正饱和撤场剩磁比降至 0.653 和 0.538，窄探针、圆环和 20 nm 条带均保持约 1.000。降至 $4.8×10^4$ J/m³ 时仅 20 nm 条带仍接近 1，降至 $4.4×10^4$ J/m³ 时该条带也降至 0.067。 |
+| [E · 数值复核](simulations/shape_design/analysis/group_e_summary.csv)（GPU 16 例，CPU 3 例） | 四种几何在 GPU 网格、阈值和微扰测试中均保持方形 < 窄探针 < 圆环 < 20 nm 条带的矫顽场排序；2→1 nm $|\Delta N_z| \le 8.8\times 10^{-4}$。OOMMF 复核三种几何的 2 nm 静态场、剩磁与下降支，圆环和条带与 GPU 1 mT 区间完全一致，方形高 1 mT。四几何 1 nm 无进动 LLG 空间重放确认成核区域与 2 nm 一致（Hall bar 未触及交叉区）。 |
+
+**Group F 未启动。** 真实低温材料参数迁移和边缘粗糙度测试为可选扩展。以上数据适用于所测零温、无缺陷模型，不能直接预测器件的热稳定性或 QAH 量子化表现。
 
 ## 10. 文件入口与维护
 
-- [汇报材料](汇报PPT/README.md)：当前进度汇报、配套演讲稿，以及早期理论汇报。
-- [理论学习资料](理论学习资料/0-阅读指南.md)：学习笔记、原文和离线阅读页面。
-- [基准模拟](simulations/baseline/README.md)：输入、运行与分析脚本、原始数据和验证记录。
-- `.tools/` 与 `.venv/`：本机求解器、运行库和 Python 环境，不提交 Git。保留运行环境，已解压的安装包和临时预览可清理。
+- 结题成果 · [完整结题报告（Markdown）](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.md) · [完整结题报告（Word）](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.docx) · [两阶段结题答辩 PPT 与讲稿](汇报PPT/README.md)
+- 第一阶段 · [计划](refine-logs/EXPERIMENT_PLAN.md) · [追踪表](refine-logs/EXPERIMENT_TRACKER.md) · [结果与机制](simulations/shape_comparison/RESULTS.md) · [最终核验](simulations/shape_comparison/validation/FINAL_CHECKLIST.md) · [实施记录](simulations/shape_comparison/DECISIONS.md)
+- 第二阶段 · [设计计划](refine-logs/PHASE2_DESIGN_PLAN.md) · [追踪表](refine-logs/PHASE2_TRACKER.md) · [设计结果](simulations/shape_design/DESIGN_RESULTS.md) · [复现说明与图表索引](simulations/shape_design/README.md) · [完整性审计](simulations/shape_design/analysis/integrity_audit.json)
+- [产物登记](MANIFEST.md) · [理论资料](理论学习资料/0-阅读指南.md) · [基准模拟](simulations/baseline/README.md)
 
-正式材料只保留一个当前版本，旧版本通过 Git 历史追溯。临时排版检查、截图和中间页面不提交 Git；数值模拟的原始场文件与验证记录保留，以便复核结果。
+历史计划和汇报版本分别保存在 `refine-logs/archive/` 与 `汇报PPT/archive/`。一阶段算例和验证目录保持只读。二阶段保留代码、配置、汇总数据、报告及图表，原始场、轨迹、运行日志和 `archive_temp/` 留在本机。`.tools/`、`.venv/`、`.venv-gpu/` 不提交 Git。

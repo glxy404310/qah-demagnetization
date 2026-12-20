@@ -68,3 +68,44 @@
 | 2026-11-18 19:15:30 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-21 16:25:08 | /run-experiment | refine-logs/EXPERIMENT_TRACKER_20261121_162508.md | implementation | 根据原始输出更新执行状态 |
 | 2026-11-21 16:25:08 | /run-experiment | refine-logs/EXPERIMENT_TRACKER.md | implementation | 根据原始输出更新执行状态 |
+| 2026-11-24 | GPU 基准校验 | simulations/shape_design/benchmark_magnumnp.py | phase2-prep | RTX 5070 magnum.np 2.2.0 双精度对标 OOMMF 基准脚本与结果 |
+| 2026-11-24 | 二阶段规划 | refine-logs/PHASE2_DESIGN_PLAN.md | phase2-plan | 二阶段形状优化设计方案（窄条宽度扫描、阵列/圆环/开槽、Hall bar 拐角、弱 Ku 临界区与交叉验收）；未启动批量计算 |
+| 2026-11-24 | 二阶段追踪 | refine-logs/PHASE2_TRACKER.md | phase2-plan | 二阶段任务追踪表（DES-00 通过，DES-01–DES-07 待启动） |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/geometries.py | implementation | 几何、磁性掩膜、采样区和退磁核截断策略 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/runner.py | implementation | A–C 组静态量、双支回线、临界加密与成核重放 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/run_group_d.py | implementation | D 组弱各向异性多初态与扫场 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/run_group_e_gpu.py | implementation | E 组 GPU 网格、停止阈值及微扰对照 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/run_group_e_oommf.py | implementation | E 组 OOMMF 2 nm 三几何降场支路复核 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/verify_m20.py | implementation | M2-0 掩膜、场能自洽与零场基准验收 |
+| 2026-12-09 | 二阶段主批次 | simulations/shape_design/analyze.py | implementation | A–E 组数据汇总与制图 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_a_summary.csv | phase2-results | 等面积条带宽度汇总 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_a_summary.json | phase2-results | 等面积条带宽度汇总 |
+| 2026-12-09 | 二阶段图表 | simulations/shape_design/figures/group_a_width_scan.png | phase2-results | 等面积条带宽度图 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_b_summary.csv | phase2-results | 阵列、圆环和开槽膜汇总 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_b_summary.json | phase2-results | 阵列、圆环和开槽膜汇总 |
+| 2026-12-09 | 二阶段图表 | simulations/shape_design/figures/group_b_compact_comparison.png | phase2-results | 阵列、圆环和开槽膜图 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_c_summary.csv | phase2-results | 六端 Hall bar汇总 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_c_summary.json | phase2-results | 六端 Hall bar汇总 |
+| 2026-12-09 | 二阶段图表 | simulations/shape_design/figures/group_c_hallbar_comparison.png | phase2-results | 六端 Hall bar图 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_d_summary.csv | phase2-results | 弱各向异性窗口汇总 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_d_summary.json | phase2-results | 弱各向异性窗口汇总 |
+| 2026-12-09 | 二阶段图表 | simulations/shape_design/figures/group_d_ku_phase_diagram.png | phase2-results | 弱各向异性窗口图 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_e_summary.csv | phase2-results | 网格、阈值、微扰与求解器复核汇总 |
+| 2026-12-09 | 二阶段汇总 | simulations/shape_design/analysis/group_e_summary.json | phase2-results | 网格、阈值、微扰与求解器复核汇总 |
+| 2026-12-09 | 二阶段图表 | simulations/shape_design/figures/group_e_verification.png | phase2-results | 网格、阈值、微扰与求解器复核图 |
+| 2026-12-09 | 二阶段报告 | simulations/shape_design/DESIGN_RESULTS.md | phase2-results | M2-0 至 M2-5 结果、设计建议与适用范围 |
+| 2026-12-09 | 二阶段验收 | refine-logs/PHASE2_TRACKER.md | phase2-results | 主批次 67 例与 DES-00 至 DES-07 验收记录 |
+| 2026-12-20 | 二阶段补充脚本 | simulations/shape_design/extend_array_4x200x50.py | implementation | 两类阵列 1 mT 支路延伸与完整翻转检查 |
+| 2026-12-20 | 二阶段补充脚本 | simulations/shape_design/run_group_e_1nm_nuc.py | implementation | 三种候选几何的 1 nm 成核计时与重放 |
+| 2026-12-20 | 二阶段复现 | simulations/shape_design/README.md | documentation | 二阶段独立复算命令、数据依赖和图表入口 |
+| 2026-12-20 | 二阶段复现 | simulations/shape_design/env-spec.json | documentation | 本机 GPU、双精度计算、截断策略与 CPU 交叉接口 |
+| 2026-12-20 | 二阶段复现 | simulations/shape_design/requirements-gpu.txt | documentation | 本机 GPU 虚拟环境 pip freeze 版本清单 |
+| 2026-12-20 | 二阶段审计 | simulations/shape_design/analysis/integrity_audit.json | phase2-results | 67 组正式算例、9,443 扫场记录、130 零场初态、30 OOMMF 点及 31 条 LLG 轨迹全量完整性审计 |
+| 2026-12-20 | 结题报告 | 结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.md | final-deliverable | 整合理论、一阶段与二阶段的完整版课程结题报告（Markdown，含 10 张高清图与 12 张表） |
+| 2026-12-20 | 结题报告 | 结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.docx | final-deliverable | 完整版课程结题报告 Word 正式版（数据断言脚本排版） |
+| 2026-12-20 | 结题报告 | 结题报告/build_final_report_docx.py | final-deliverable | 结题报告 Word 构建与 1,328 字段数据核对脚本 |
+| 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩_20261220.pptx | final-deliverable | 一+二阶段完整版结题答辩 PPT（12 页正片 + 4 页备份，含逐页备注） |
+| 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.md | final-deliverable | 13 分钟结题答辩完整讲稿、速记卡与 8 题问答（Markdown） |
+| 2026-12-20 | 结题答辩 | 汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.docx | final-deliverable | 结题答辩完整讲稿 Word 打印版 |
+| 2026-12-20 | 结题答辩 | 汇报PPT/build_final_defense_20261220.py | final-deliverable | 结题答辩 PPT/讲稿数据驱动构建与自动排版巡检脚本 |
+| 2026-12-20 | 项目索引 | README.md | documentation | 两阶段定量结果、复现入口、结题报告与答辩 PPT 入口 |
