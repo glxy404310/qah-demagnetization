@@ -1,0 +1,434 @@
+{
+  "counts": {
+    "arrays_npy": 452,
+    "GPU_coarse": 7744,
+    "GPU_5mT_including_anchors": 696,
+    "reused_anchors": 256,
+    "GPU_1mT_including_anchors": 1003,
+    "LLG_paths": 31,
+    "LLG_samples": 124947,
+    "passed": 67,
+    "GPU_zero_initializations": 130,
+    "OOMMF_points": 30,
+    "GPU_field_rows": 9443,
+    "GPU_field_solves": 9187
+  },
+  "replays_1nm": {
+    "hallbar_narrow_probe": {
+      "fft": {
+        "physical_mesh_xyz": [
+          698,
+          170,
+          4
+        ],
+        "native_fft_xyz": [
+          1396,
+          340,
+          8
+        ],
+        "origin_nm": [
+          -349.0,
+          -85.0,
+          0.0
+        ],
+        "field_errors": {
+          "preflip": {
+            "max_abs_H_A_m": 5.826021619751021e-10,
+            "max_abs_mu0H_T": 7.321194687896791e-16,
+            "relative_inf": 3.733255055668882e-15,
+            "max_pointwise_relative": 4.6533336662507034e-11,
+            "min_H_A_m": 3.778554364140041,
+            "H_at_max_pointwise_relative_A_m": 3.7785841632927237,
+            "cells_relative_ge_1e_12": 219
+          },
+          "seeded": {
+            "max_abs_H_A_m": 6.407574405943256e-10,
+            "max_abs_mu0H_T": 8.051995472186383e-16,
+            "relative_inf": 4.104919892269863e-15,
+            "max_pointwise_relative": 1.6032643979646807e-11,
+            "min_H_A_m": 13.368384359556007,
+            "H_at_max_pointwise_relative_A_m": 16.382741150000797,
+            "cells_relative_ge_1e_12": 217
+          },
+          "first_reverse": {
+            "max_abs_H_A_m": 6.412418606421187e-10,
+            "max_abs_mu0H_T": 8.058082874039802e-16,
+            "relative_inf": 3.369140115769704e-15,
+            "max_pointwise_relative": 3.433453361698527e-13,
+            "min_H_A_m": 661.2013643316388,
+            "H_at_max_pointwise_relative_A_m": 680.6587083058769,
+            "cells_relative_ge_1e_12": 0
+          },
+          "bulk_flip": {
+            "max_abs_H_A_m": 6.45857806784251e-10,
+            "max_abs_mu0H_T": 8.116088563996101e-16,
+            "relative_inf": 1.4020853037482171e-15,
+            "max_pointwise_relative": 1.0879772361715668e-13,
+            "min_H_A_m": 2226.837749337136,
+            "H_at_max_pointwise_relative_A_m": 2577.6559583977723,
+            "cells_relative_ge_1e_12": 0
+          },
+          "converged": {
+            "max_abs_H_A_m": 5.827427319898653e-10,
+            "max_abs_mu0H_T": 7.322961142799521e-16,
+            "relative_inf": 1.1809048770234868e-15,
+            "max_pointwise_relative": 1.8860587481177668e-15,
+            "min_H_A_m": 305283.835662211,
+            "H_at_max_pointwise_relative_A_m": 308696.6199074144,
+            "cells_relative_ge_1e_12": 0
+          }
+        },
+        "max_xy_grid_error_nm": [
+          3.410605131648481e-13,
+          7.105427357601002e-14
+        ],
+        "padded_fft_xyz": [
+          1440,
+          360,
+          8
+        ],
+        "speedup": 3.5852816593194894,
+        "method": "open-boundary xy FFT + exact z convolution using magnum.np kernel",
+        "tolerance": "max(mu0*norm(dH)) < 1e-12 T and max(norm(dH))/max(norm(H)) < 1e-12",
+        "note": "Local relative differences can exceed 1e-12 where the four field terms nearly cancel. FFT padding does not change the physical mesh, origin, mask or exchange boundaries."
+      },
+      "benchmark": {
+        "steps": 10,
+        "b_mT": -202.0,
+        "seconds_per_step": 15.148028549999982,
+        "estimated_first_reverse_s": 13707.588744245439,
+        "preliminary_3d_fft": {
+          "fft_shape_xyz": [
+            1440,
+            360,
+            8
+          ],
+          "target_mT": -212,
+          "method": "preliminary batched 3D padded FFT, not used in production replay",
+          "preflip": {
+            "max_abs_H_A_m": 5.82868699742775e-10,
+            "max_abs_mu0H_T": 7.324544100477349e-16,
+            "relative_inf": 3.734963002418201e-15,
+            "min_H_A_m": 3.778554364140041,
+            "max_H_A_m": 156057.42262116034,
+            "max_pointwise_relative": 4.610604861709142e-11,
+            "cells_relative_ge_1e_12": 228
+          },
+          "seeded": {
+            "max_abs_H_A_m": 5.828917647012201e-10,
+            "max_abs_mu0H_T": 7.324833943293374e-16,
+            "relative_inf": 3.734211806800067e-15,
+            "min_H_A_m": 13.368384359556007,
+            "max_H_A_m": 156094.99269424507,
+            "max_pointwise_relative": 1.7468892555567282e-11,
+            "cells_relative_ge_1e_12": 221
+          }
+        },
+        "padded": {
+          "steps": 10,
+          "b_mT": -202.0,
+          "seconds_per_step": 4.225059559999863,
+          "estimated_first_reverse_s": 3823.2948054762396,
+          "fft_shape_xyz": [
+            1440,
+            360,
+            8
+          ],
+          "speedup": 3.5852816593194894,
+          "seeded_field_error": {
+            "max_abs_H_A_m": 6.407574405943256e-10,
+            "max_abs_mu0H_T": 8.051995472186383e-16,
+            "relative_inf": 3.905801723997855e-15,
+            "max_pointwise_relative": 9.863748012907073e-12,
+            "min_H_A_m": 12.341399155918678,
+            "H_at_max_pointwise_relative_A_m": 12.375654982434227,
+            "cells_relative_ge_1e_12": 322
+          },
+          "step10_field_error": {
+            "max_abs_H_A_m": 5.828569641870921e-10,
+            "max_abs_mu0H_T": 7.324396626925924e-16,
+            "relative_inf": 3.553277186870247e-15,
+            "max_pointwise_relative": 1.2196668462057337e-11,
+            "min_H_A_m": 9.202890999953597,
+            "H_at_max_pointwise_relative_A_m": 10.0367943802988,
+            "cells_relative_ge_1e_12": 306
+          }
+        }
+      },
+      "b_target_mT": -212,
+      "overdrive_mT": 15.0,
+      "elapsed_s": 2336.954998000001,
+      "final_max_norm_err": 1.1102230246251565e-16,
+      "max_step_dE_J": 6.162975822039155e-33
+    },
+    "ref_square": {
+      "b_target_mT": -185.0,
+      "snapshots": {
+        "first_reverse": {
+          "step": 1422,
+          "elapsed_s": 3345.0431135000035,
+          "time_ps": 14220,
+          "rate_deg_ns": 584.9692066928433,
+          "energy_J": 4.2206940058574186e-18,
+          "mean_mz": 0.815890032887672,
+          "converged": false,
+          "reversed_cells": 936,
+          "streak": 0,
+          "spatial_nm": {
+            "x_min": -8.5,
+            "x_max": 8.5,
+            "y_min": -8.5,
+            "y_max": 8.5,
+            "r_min": 0.7071067811865476,
+            "r_max": 8.860022573334675
+          }
+        },
+        "bulk_flip": {
+          "step": 1447,
+          "elapsed_s": 3403.6694503000035,
+          "time_ps": 14470,
+          "rate_deg_ns": 726.0463526230196,
+          "energy_J": -1.71830232871651e-18,
+          "mean_mz": -0.0054395809903715325,
+          "converged": false,
+          "reversed_cells": 76896,
+          "streak": 0
+        }
+      },
+      "converged_sustained": true,
+      "max_step_dE_J": 0.0,
+      "final_max_norm_err": 2.220446049250313e-16,
+      "elapsed_s": 3604.1803554,
+      "total_steps": 1532
+    },
+    "ring_w40": {
+      "fft": {
+        "physical_mesh_xyz": [
+          364,
+          364,
+          4
+        ],
+        "native_fft_xyz": [
+          728,
+          728,
+          8
+        ],
+        "origin_nm": [
+          -182.0,
+          -182.0,
+          0.0
+        ],
+        "field_errors": {
+          "preflip": {
+            "max_abs_H_A_m": 4.675943505208204e-10,
+            "max_abs_mu0H_T": 5.875963905657253e-16,
+            "relative_inf": 4.9130827003976775e-15,
+            "max_pointwise_relative": 4.299582329770257e-12,
+            "min_H_A_m": 61.439088407273836,
+            "H_at_max_pointwise_relative_A_m": 61.43908845600432,
+            "cells_relative_ge_1e_12": 83
+          },
+          "seeded": {
+            "max_abs_H_A_m": 4.665090252834018e-10,
+            "max_abs_mu0H_T": 5.862325306487123e-16,
+            "relative_inf": 4.899158319293396e-15,
+            "max_pointwise_relative": 5.578552307073269e-12,
+            "min_H_A_m": 42.04923005570027,
+            "H_at_max_pointwise_relative_A_m": 42.04923010055891,
+            "cells_relative_ge_1e_12": 69
+          },
+          "first_reverse": {
+            "max_abs_H_A_m": 4.658872738796324e-10,
+            "max_abs_mu0H_T": 5.854512147917582e-16,
+            "relative_inf": 2.2079709639097703e-15,
+            "max_pointwise_relative": 3.094143946282852e-13,
+            "min_H_A_m": 629.8583990902806,
+            "H_at_max_pointwise_relative_A_m": 1039.5364133417136,
+            "cells_relative_ge_1e_12": 0
+          },
+          "bulk_flip": {
+            "max_abs_H_A_m": 4.677259990934699e-10,
+            "max_abs_mu0H_T": 5.877618250411971e-16,
+            "relative_inf": 1.0310697886335604e-15,
+            "max_pointwise_relative": 4.37112153458779e-13,
+            "min_H_A_m": 869.3623034067787,
+            "H_at_max_pointwise_relative_A_m": 869.3623034080724,
+            "cells_relative_ge_1e_12": 0
+          },
+          "converged": {
+            "max_abs_H_A_m": 4.670306906257533e-10,
+            "max_abs_mu0H_T": 5.868880746515592e-16,
+            "relative_inf": 1.0303583338399705e-15,
+            "max_pointwise_relative": 1.4478805082137995e-15,
+            "min_H_A_m": 322343.48861247714,
+            "H_at_max_pointwise_relative_A_m": 322427.36681353743,
+            "cells_relative_ge_1e_12": 0
+          }
+        },
+        "max_xy_grid_error_nm": [
+          1.7053025658242404e-13,
+          1.7053025658242404e-13
+        ],
+        "padded_fft_xyz": [
+          750,
+          750,
+          8
+        ],
+        "speedup": 1.4953680012725927,
+        "method": "open-boundary xy FFT + exact z convolution using magnum.np kernel",
+        "tolerance": "max(mu0*norm(dH)) < 1e-12 T and max(norm(dH))/max(norm(H)) < 1e-12",
+        "note": "Local relative differences can exceed 1e-12 where the four field terms nearly cancel. FFT padding does not change the physical mesh, origin, mask or exchange boundaries."
+      },
+      "benchmark": {
+        "steps": 10,
+        "b_mT": -212.0,
+        "seconds_per_step": 8.475079570000071,
+        "estimated_first_reverse_s": 7669.176549070974,
+        "preliminary_3d_fft": {
+          "fft_shape_xyz": [
+            750,
+            750,
+            8
+          ],
+          "target_mT": -225,
+          "method": "preliminary batched 3D padded FFT, not used in production replay",
+          "preflip": {
+            "max_abs_H_A_m": 4.668017646799664e-10,
+            "max_abs_mu0H_T": 5.866003978405335e-16,
+            "relative_inf": 4.904754884249037e-15,
+            "min_H_A_m": 61.439088407273836,
+            "max_H_A_m": 95173.31155100893,
+            "max_pointwise_relative": 3.343588849229154e-12,
+            "cells_relative_ge_1e_12": 81
+          },
+          "seeded": {
+            "max_abs_H_A_m": 4.658039291193154e-10,
+            "max_abs_mu0H_T": 5.853464806938008e-16,
+            "relative_inf": 4.891753579940096e-15,
+            "min_H_A_m": 42.04923005570027,
+            "max_H_A_m": 95222.28000802518,
+            "max_pointwise_relative": 5.58571786518658e-12,
+            "cells_relative_ge_1e_12": 71
+          }
+        },
+        "padded": {
+          "steps": 10,
+          "b_mT": -212.0,
+          "seconds_per_step": 5.667554449999988,
+          "estimated_first_reverse_s": 5128.621545027262,
+          "fft_shape_xyz": [
+            750,
+            750,
+            8
+          ],
+          "speedup": 1.4953680012725927,
+          "seeded_field_error": {
+            "max_abs_H_A_m": 4.665090252834018e-10,
+            "max_abs_mu0H_T": 5.862325306487123e-16,
+            "relative_inf": 4.4190655992448095e-15,
+            "max_pointwise_relative": 1.532693544640975e-11,
+            "min_H_A_m": 15.237811589702137,
+            "H_at_max_pointwise_relative_A_m": 15.237811951054455,
+            "cells_relative_ge_1e_12": 306
+          },
+          "step10_field_error": {
+            "max_abs_H_A_m": 5.241980876302603e-10,
+            "max_abs_mu0H_T": 6.587267444311899e-16,
+            "relative_inf": 4.9661394964923165e-15,
+            "max_pointwise_relative": 1.86931726034735e-11,
+            "min_H_A_m": 18.718835352546414,
+            "H_at_max_pointwise_relative_A_m": 18.718835352546414,
+            "cells_relative_ge_1e_12": 331
+          }
+        }
+      },
+      "b_target_mT": -225,
+      "overdrive_mT": 18.0,
+      "elapsed_s": 2526.1895017000006,
+      "final_max_norm_err": 2.220446049250313e-16,
+      "max_step_dE_J": 6.162975822039155e-33
+    },
+    "strip_w20": {
+      "fft": {
+        "physical_mesh_xyz": [
+          2000,
+          20,
+          4
+        ],
+        "native_fft_xyz": [
+          4000,
+          40,
+          8
+        ],
+        "origin_nm": [
+          -1000.0,
+          -10.0,
+          0.0
+        ],
+        "field_errors": {},
+        "max_xy_grid_error_nm": [
+          6.821210263296962e-13,
+          7.105427357601002e-15
+        ]
+      },
+      "benchmark": {
+        "steps": 10,
+        "b_mT": -237.0,
+        "seconds_per_step": 2.239546040000005,
+        "estimated_first_reverse_s": 2026.585571105459
+      },
+      "b_target_mT": -250,
+      "overdrive_mT": 18.0,
+      "elapsed_s": 1119.6141011,
+      "final_max_norm_err": 1.1102230246251565e-16,
+      "max_step_dE_J": 3.0814879110195774e-33
+    }
+  },
+  "retry_minus_1mT": [
+    "array_4x200x50_g40",
+    "array_5x400x20_g10",
+    "array_5x400x20_g40",
+    "iso_200x50",
+    "ref_square"
+  ],
+  "positive_energy_steps": [
+    {
+      "path": "runs/strip_w20_2nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 4874,
+      "dE_J": 3.0814879110195774e-33,
+      "ulps": 1.0
+    },
+    {
+      "path": "runs/strip_w32_2nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 4898,
+      "dE_J": 3.0814879110195774e-33,
+      "ulps": 1.0
+    },
+    {
+      "path": "runs/strip_w50_2nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 5366,
+      "dE_J": 3.0814879110195774e-33,
+      "ulps": 1.0
+    },
+    {
+      "path": "runs_group_e/hallbar_narrow_probe_1nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 553,
+      "dE_J": 6.162975822039155e-33,
+      "ulps": 2.0
+    },
+    {
+      "path": "runs_group_e/ring_w40_1nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 480,
+      "dE_J": 6.162975822039155e-33,
+      "ulps": 2.0
+    },
+    {
+      "path": "runs_group_e/strip_w20_1nm_Ku80k_eps0.001_tol0.01/nuc_trajectory.jsonl",
+      "step": 495,
+      "dE_J": 3.0814879110195774e-33,
+      "ulps": 1.0
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}

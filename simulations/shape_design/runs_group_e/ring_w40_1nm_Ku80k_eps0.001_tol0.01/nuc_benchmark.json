@@ -1,0 +1,63 @@
+{
+  "steps": 10,
+  "b_mT": -212.0,
+  "seconds_per_step": 8.475079570000071,
+  "estimated_first_reverse_s": 7669.176549070974,
+  "preliminary_3d_fft": {
+    "fft_shape_xyz": [
+      750,
+      750,
+      8
+    ],
+    "target_mT": -225,
+    "method": "preliminary batched 3D padded FFT, not used in production replay",
+    "preflip": {
+      "max_abs_H_A_m": 4.668017646799664e-10,
+      "max_abs_mu0H_T": 5.866003978405335e-16,
+      "relative_inf": 4.904754884249037e-15,
+      "min_H_A_m": 61.439088407273836,
+      "max_H_A_m": 95173.31155100893,
+      "max_pointwise_relative": 3.343588849229154e-12,
+      "cells_relative_ge_1e_12": 81
+    },
+    "seeded": {
+      "max_abs_H_A_m": 4.658039291193154e-10,
+      "max_abs_mu0H_T": 5.853464806938008e-16,
+      "relative_inf": 4.891753579940096e-15,
+      "min_H_A_m": 42.04923005570027,
+      "max_H_A_m": 95222.28000802518,
+      "max_pointwise_relative": 5.58571786518658e-12,
+      "cells_relative_ge_1e_12": 71
+    }
+  },
+  "padded": {
+    "steps": 10,
+    "b_mT": -212.0,
+    "seconds_per_step": 5.667554449999988,
+    "estimated_first_reverse_s": 5128.621545027262,
+    "fft_shape_xyz": [
+      750,
+      750,
+      8
+    ],
+    "speedup": 1.4953680012725927,
+    "seeded_field_error": {
+      "max_abs_H_A_m": 4.665090252834018e-10,
+      "max_abs_mu0H_T": 5.862325306487123e-16,
+      "relative_inf": 4.4190655992448095e-15,
+      "max_pointwise_relative": 1.532693544640975e-11,
+      "min_H_A_m": 15.237811589702137,
+      "H_at_max_pointwise_relative_A_m": 15.237811951054455,
+      "cells_relative_ge_1e_12": 306
+    },
+    "step10_field_error": {
+      "max_abs_H_A_m": 5.241980876302603e-10,
+      "max_abs_mu0H_T": 6.587267444311899e-16,
+      "relative_inf": 4.9661394964923165e-15,
+      "max_pointwise_relative": 1.86931726034735e-11,
+      "min_H_A_m": 18.718835352546414,
+      "H_at_max_pointwise_relative_A_m": 18.718835352546414,
+      "cells_relative_ge_1e_12": 331
+    }
+  }
+}

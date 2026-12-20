@@ -1,0 +1,85 @@
+{
+  "shape": "slotted_frame",
+  "cell_nm": 2.0,
+  "area_nm2": 40000.0,
+  "volume_m3": 1.6000000000000004e-22,
+  "Nx_field": 0.03471125430804574,
+  "Nx_energy": 0.03471125430804573,
+  "Ed_x_J": 3.1406003000042896e-19,
+  "Ny_field": 0.06720646243070796,
+  "Ny_energy": 0.06720646243070795,
+  "Ed_y_J": 6.080697464833033e-19,
+  "Nz_field": 0.8980822832612162,
+  "Nz_energy": 0.8980822832612162,
+  "Ed_z_J": 8.125657065595998e-18,
+  "elapsed_s": 0.21173060000000987,
+  "trace_field": 0.9999999999999699,
+  "trace_err": 3.008704396734174e-14,
+  "max_field_energy_diff": 1.3877787807814457e-17,
+  "checks": {
+    "field_energy_lt_1e-8": true,
+    "trace_lt_1e-6": true
+  },
+  "regions": {
+    "full_film": {
+      "cell_count": 10000,
+      "volume_fraction": 1.0,
+      "mean_Hd_z_mT": -338.5690443998331,
+      "local_Nz": 0.8980822832612162,
+      "p05_mT": -360.3835914862112,
+      "p50_mT": -352.14535541266855,
+      "p95_mT": -257.0299406836778,
+      "min_mT": -362.0649720913667,
+      "max_mT": -178.06053070938853,
+      "note": "all magnetic cells"
+    },
+    "strip_mid": {
+      "cell_count": 800,
+      "volume_fraction": 0.08,
+      "mean_Hd_z_mT": -336.78528253509836,
+      "local_Nz": 0.8933507079598919,
+      "p05_mT": -358.7095218085709,
+      "p50_mT": -350.19441444517474,
+      "p95_mT": -257.60553297530976,
+      "min_mT": -359.08890701397144,
+      "max_mT": -250.42710800100159,
+      "note": "all strip midsections |x|<=l_ex"
+    },
+    "core": {
+      "cell_count": 136,
+      "volume_fraction": 0.0136,
+      "mean_Hd_z_mT": -357.85713337641334,
+      "local_Nz": 0.9492455283196626,
+      "p05_mT": -359.08514205596384,
+      "p50_mT": -358.6114426941994,
+      "p95_mT": -353.991110879604,
+      "min_mT": -359.08890701397144,
+      "max_mT": -353.7756798561301,
+      "note": "inner strip cores r<=l_ex"
+    },
+    "bridge_all": {
+      "cell_count": 4400,
+      "volume_fraction": 0.44,
+      "mean_Hd_z_mT": -339.681799166278,
+      "local_Nz": 0.9010339569534468,
+      "p05_mT": -361.23145536479086,
+      "p50_mT": -353.339319099348,
+      "p95_mT": -250.98968363993905,
+      "min_mT": -362.0649720913667,
+      "max_mT": -178.06053070938853,
+      "note": "both end connecting bridges |x|>=L_slot/2"
+    },
+    "bridge_mid": {
+      "cell_count": 560,
+      "volume_fraction": 0.056,
+      "mean_Hd_z_mT": -358.65765890274906,
+      "local_Nz": 0.951368988229516,
+      "p05_mT": -360.56331716652437,
+      "p50_mT": -358.6490176187091,
+      "p95_mT": -356.80423799802276,
+      "min_mT": -360.7538471078792,
+      "max_mT": -356.1723080724153,
+      "note": "central band of end connecting bridges"
+    }
+  }
+}

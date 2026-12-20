@@ -1,0 +1,307 @@
+[
+  {
+    "shape": "ref_square",
+    "Nz_2nm": 0.9408621743243539,
+    "Nz_1nm": 0.9408621741699353,
+    "dNz_mesh": 1.544185890267613e-10,
+    "Mr_2nm": 0.9999998468643623,
+    "Mr_1nm": 0.9999998539650211,
+    "dMr_mesh": 7.100658838687934e-09,
+    "Hc_2nm_std": [
+      180.0,
+      181.0
+    ],
+    "Hc_1nm": [
+      181.0,
+      182.0
+    ],
+    "Hc_tol005": [
+      180.0,
+      181.0
+    ],
+    "Hc_eps1e4": [
+      182.0,
+      183.0
+    ],
+    "Hc_eps1e2": [
+      180.0,
+      181.0
+    ],
+    "Nz_oommf_2nm": 0.9408621743243363,
+    "dNz_oommf": 1.765254609153999e-14,
+    "Mr_oommf_2nm": 0.9999998468747515,
+    "dMr_oommf": 1.038924501983729e-11,
+    "Hc_oommf_2nm_down": [
+      181.0,
+      182.0
+    ],
+    "fb_1nm": 2,
+    "time_1nm_s": 1426.0324493999942,
+    "nuc_source_1nm": "runs/fullflip_20261207_101705",
+    "llg_field_1nm_mT": -185.0,
+    "overdrive_1nm_mT": 3.0,
+    "llg_field_2nm_mT": -182.0,
+    "nuc_first_step_1nm": 1422,
+    "nuc_first_cells_1nm": 936,
+    "nuc_bulk_step_1nm": 1447,
+    "nuc_final_step_1nm": 1532,
+    "nuc_converged_sustained_1nm": true,
+    "nuc_max_step_dE_1nm_J": 0.0,
+    "nuc_energy_nonincreasing_1nm": true,
+    "nuc_final_max_norm_err_1nm": 2.220446049250313e-16,
+    "nuc_elapsed_1nm_s": 3604.1803554,
+    "nuc_elapsed_first_1nm_s": 3345.0431135000035,
+    "nuc_x_range_1nm": [
+      -8.5,
+      8.5
+    ],
+    "nuc_y_range_1nm": [
+      -8.5,
+      8.5
+    ],
+    "nuc_r_range_1nm": [
+      0.7071067811865476,
+      8.860022573334675
+    ],
+    "nuc_x_range_2nm": [
+      -10.999999999999993,
+      11.000000000000032
+    ],
+    "nuc_y_range_2nm": [
+      -10.999999999999993,
+      11.000000000000032
+    ],
+    "nuc_r_range_2nm": [
+      1.414213562373089,
+      11.401754250991416
+    ]
+  },
+  {
+    "shape": "hallbar_narrow_probe",
+    "Nz_2nm": 0.8869474345479453,
+    "Nz_1nm": 0.8870149430481664,
+    "dNz_mesh": 6.750850022108068e-05,
+    "Mr_2nm": 0.9999996414062785,
+    "Mr_1nm": 0.9999996573647245,
+    "dMr_mesh": 1.5958446009101124e-08,
+    "Hc_2nm_std": [
+      196.0,
+      197.0
+    ],
+    "Hc_1nm": [
+      196.0,
+      197.0
+    ],
+    "Hc_tol005": [
+      196.0,
+      197.0
+    ],
+    "Hc_eps1e4": [
+      200.0,
+      201.0
+    ],
+    "Hc_eps1e2": [
+      196.0,
+      197.0
+    ],
+    "Nz_oommf_2nm": null,
+    "dNz_oommf": null,
+    "Mr_oommf_2nm": null,
+    "dMr_oommf": null,
+    "Hc_oommf_2nm_down": null,
+    "fb_1nm": 0,
+    "time_1nm_s": 2819.8909324999986,
+    "nuc_source_1nm": "runs_group_e/hallbar_narrow_probe_1nm_Ku80k_eps0.001_tol0.01",
+    "llg_field_1nm_mT": -212,
+    "overdrive_1nm_mT": 15.0,
+    "llg_field_2nm_mT": -197.0,
+    "nuc_first_step_1nm": 416,
+    "nuc_first_cells_1nm": 9920,
+    "nuc_bulk_step_1nm": 446,
+    "nuc_final_step_1nm": 555,
+    "nuc_converged_sustained_1nm": true,
+    "nuc_max_step_dE_1nm_J": 6.162975822039155e-33,
+    "nuc_energy_nonincreasing_1nm": false,
+    "nuc_final_max_norm_err_1nm": 1.1102230246251565e-16,
+    "nuc_elapsed_1nm_s": 2336.954998000001,
+    "nuc_elapsed_first_1nm_s": 1751.9257992000003,
+    "nuc_x_range_1nm": [
+      -28.499999999999865,
+      28.500000000000128
+    ],
+    "nuc_y_range_1nm": [
+      -24.5,
+      24.499999999999975
+    ],
+    "nuc_r_range_1nm": [
+      0.7071067811864509,
+      31.312936623702406
+    ],
+    "nuc_x_range_2nm": [
+      -6.00000000000008,
+      5.999999999999921
+    ],
+    "nuc_y_range_2nm": [
+      -7.999999999999992,
+      8.00000000000002
+    ],
+    "nuc_r_range_2nm": [
+      1.0587911840678754e-13,
+      8.246211251235364
+    ]
+  },
+  {
+    "shape": "ring_w40",
+    "Nz_2nm": 0.8773766153623076,
+    "Nz_1nm": 0.8782561847494853,
+    "dNz_mesh": 0.0008795693871777033,
+    "Mr_2nm": 0.9999996149764688,
+    "Mr_1nm": 0.9999996310598581,
+    "dMr_mesh": 1.6083389287047112e-08,
+    "Hc_2nm_std": [
+      207.0,
+      208.0
+    ],
+    "Hc_1nm": [
+      206.0,
+      207.0
+    ],
+    "Hc_tol005": [
+      207.0,
+      208.0
+    ],
+    "Hc_eps1e4": [
+      208.0,
+      209.0
+    ],
+    "Hc_eps1e2": [
+      207.0,
+      208.0
+    ],
+    "Nz_oommf_2nm": 0.8773766153492604,
+    "dNz_oommf": 1.3047229963092377e-11,
+    "Mr_oommf_2nm": 0.999999615013687,
+    "dMr_oommf": 3.7218117476811585e-11,
+    "Hc_oommf_2nm_down": [
+      207.0,
+      208.0
+    ],
+    "fb_1nm": 0,
+    "time_1nm_s": 1345.9982724000001,
+    "nuc_source_1nm": "runs_group_e/ring_w40_1nm_Ku80k_eps0.001_tol0.01",
+    "llg_field_1nm_mT": -225,
+    "overdrive_1nm_mT": 18.0,
+    "llg_field_2nm_mT": -208.0,
+    "nuc_first_step_1nm": 362,
+    "nuc_first_cells_1nm": 17832,
+    "nuc_bulk_step_1nm": 378,
+    "nuc_final_step_1nm": 484,
+    "nuc_converged_sustained_1nm": true,
+    "nuc_max_step_dE_1nm_J": 6.162975822039155e-33,
+    "nuc_energy_nonincreasing_1nm": false,
+    "nuc_final_max_norm_err_1nm": 2.220446049250313e-16,
+    "nuc_elapsed_1nm_s": 2526.1895017000006,
+    "nuc_elapsed_first_1nm_s": 1900.3234979999997,
+    "nuc_x_range_1nm": [
+      -73.50000000000003,
+      73.50000000000007
+    ],
+    "nuc_y_range_1nm": [
+      -177.50000000000003,
+      177.50000000000006
+    ],
+    "nuc_r_range_1nm": [
+      140.07319515167777,
+      179.840206850415
+    ],
+    "nuc_x_range_2nm": [
+      -43.00000000000008,
+      42.99999999999997
+    ],
+    "nuc_y_range_2nm": [
+      -177.0,
+      176.99999999999991
+    ],
+    "nuc_r_range_2nm": [
+      140.29255147726118,
+      179.73869922751751
+    ]
+  },
+  {
+    "shape": "strip_w20",
+    "Nz_2nm": 0.8006088218412343,
+    "Nz_1nm": 0.8006088218435433,
+    "dNz_mesh": 2.3090418466154006e-12,
+    "Mr_2nm": 0.999999264592935,
+    "Mr_1nm": 0.9999992953298942,
+    "dMr_mesh": 3.07369592000839e-08,
+    "Hc_2nm_std": [
+      231.0,
+      232.0
+    ],
+    "Hc_1nm": [
+      231.0,
+      232.0
+    ],
+    "Hc_tol005": [
+      231.0,
+      232.0
+    ],
+    "Hc_eps1e4": [
+      232.0,
+      233.0
+    ],
+    "Hc_eps1e2": [
+      231.0,
+      232.0
+    ],
+    "Nz_oommf_2nm": 0.8006088218395102,
+    "dNz_oommf": 1.7240653349404056e-12,
+    "Mr_oommf_2nm": 0.9999992646574228,
+    "dMr_oommf": 6.448785949686453e-11,
+    "Hc_oommf_2nm_down": [
+      231.0,
+      232.0
+    ],
+    "fb_1nm": 0,
+    "time_1nm_s": 470.4585054000054,
+    "nuc_source_1nm": "runs_group_e/strip_w20_1nm_Ku80k_eps0.001_tol0.01",
+    "llg_field_1nm_mT": -250,
+    "overdrive_1nm_mT": 18.0,
+    "llg_field_2nm_mT": -232.0,
+    "nuc_first_step_1nm": 366,
+    "nuc_first_cells_1nm": 57408,
+    "nuc_bulk_step_1nm": 370,
+    "nuc_final_step_1nm": 499,
+    "nuc_converged_sustained_1nm": true,
+    "nuc_max_step_dE_1nm_J": 3.0814879110195774e-33,
+    "nuc_energy_nonincreasing_1nm": false,
+    "nuc_final_max_norm_err_1nm": 1.1102230246251565e-16,
+    "nuc_elapsed_1nm_s": 1119.6141011,
+    "nuc_elapsed_first_1nm_s": 819.9919553999998,
+    "nuc_x_range_1nm": [
+      -359.50000000000034,
+      359.4999999999999
+    ],
+    "nuc_y_range_1nm": [
+      -9.5,
+      9.499999999999993
+    ],
+    "nuc_r_range_1nm": [
+      0.7071067811864228,
+      359.50312933269475
+    ],
+    "nuc_x_range_2nm": [
+      -27.000000000000547,
+      26.99999999999949
+    ],
+    "nuc_y_range_2nm": [
+      -9.0,
+      9.000000000000005
+    ],
+    "nuc_r_range_2nm": [
+      1.4142135623726984,
+      28.460498941515937
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "b_target_mT": -211.0,
+  "seeded": true,
+  "eps": 0.001,
+  "atol": 1e-08,
+  "rtol": 1e-08,
+  "dt_ps": 10.0,
+  "converged_sustained": true,
+  "llg_flipped": true,
+  "total_steps": 4899,
+  "total_time_ps": 48990,
+  "elapsed_s": 1127.6669707,
+  "max_step_dE_J": 3.0814879110195774e-33,
+  "min_mean_m_norm": 0.11403871242607408,
+  "min_mean_m_norm_step": 4692,
+  "final_mean_mz": -0.999999523400482,
+  "final_rate_deg_ns": 0.00011588722785053969,
+  "final_energy_oommf_J": -2.3913519983159605e-18,
+  "final_max_norm_err": 1.1102230246251565e-16,
+  "snapshots": {
+    "first_reverse": {
+      "file": "nuc_first_reverse.npy",
+      "step": 4605,
+      "time_ps": 46050,
+      "mean_mz": 0.8512602171545667,
+      "mean_m_norm": 0.906543953877402,
+      "reversed_cells": 840,
+      "rate_deg_ns": 937.0583925747114,
+      "max_norm_err": 2.220446049250313e-16,
+      "spatial_nm": {
+        "x_min": -25.999999999999837,
+        "x_max": 26.000000000000153,
+        "x_mean": 1.569961092346126e-13,
+        "y_min": -15.000000000000002,
+        "y_max": 14.999999999999993,
+        "y_mean": 1.1504025245639718e-15,
+        "z_min": 1.0,
+        "z_max": 3.0000000000000004,
+        "r_min": 0.999999999999999,
+        "r_mean": 16.412004053470838,
+        "r_max": 28.301943396169907
+      }
+    },
+    "bulk_flip": {
+      "file": "nuc_bulk_flip.npy",
+      "step": 4691,
+      "time_ps": 46910,
+      "mean_mz": -0.003659491280467217,
+      "mean_m_norm": 0.11433881760680138,
+      "reversed_cells": 9952,
+      "rate_deg_ns": 966.0330913662697,
+      "max_norm_err": 2.220446049250313e-16
+    },
+    "converged": {
+      "file": "nuc_converged.npy",
+      "step": 4899,
+      "time_ps": 48990,
+      "mean_mz": -0.999999523400482,
+      "mean_m_norm": 0.999999523400482,
+      "reversed_cells": 20000,
+      "rate_deg_ns": 0.00011588722785053969,
+      "max_norm_err": 1.1102230246251565e-16
+    }
+  }
+}

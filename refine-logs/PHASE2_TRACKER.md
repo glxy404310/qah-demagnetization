@@ -1,17 +1,18 @@
 # 二阶段仿真实验追踪表（形状优化设计）
 
-**制定日期：2026-11-24（Asia/Shanghai）**  
-**当前状态：方案已制定，2 nm 方形基准已通过，M2-0 部分完成，批量仿真尚未启动（待 Gemini 复审通过后开工）。**  
+**制定日期：2026-11-24（Asia/Shanghai）**<br>
+**更新日期：2026-12-20（Asia/Shanghai）**<br>
+**当前状态：二阶段全部必做任务（M2-0 至 M2-5 / DES-00 至 DES-07，共 67 组正式算例，含 2026-12-20 阵列双支全翻续扫与 1 nm 空间成核复核）已 100% 验收通过，[自动化完整性审计](../simulations/shape_design/analysis/integrity_audit.json) 67/67 无异常，最终图表与总结报告 [DESIGN_RESULTS.md](../simulations/shape_design/DESIGN_RESULTS.md) 已交付。**<br>
 **计划文档：** [二阶段形状优化计划](PHASE2_DESIGN_PLAN.md)
 
 | 任务 ID | 里程碑 | 目的与模型 | 规模 / 网格 / 求解器 | 核心指标 | 优先级 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| DES-00 | M2-0 | RTX 5070 `magnum.np` 双精度基准对标 | 方形/圆形 2 nm & 1 nm，GPU `fp64` | $|\Delta N_z|<10^{-9}$、零场弛豫、180–185 mT 区间、加速比 | 必做 | **PARTIAL** | 见 `simulations/shape_design/benchmark_magnumnp.json`；1 nm 临界回退、2 nm 圆形磁滞和长条 p 截断对照待验 |
-| DES-01 | M2-0 | 搭建二阶段通用几何生成器、GPU 运行器与独立验收器 | 代码 + 单元测试 | 面积误差 $\le 0.5\%$、场能法差 $<10^{-8}$、独立 $|\mathrm{d}\mathbf{m}/\mathrm{d}t|$ 检查 | 必做 | TODO | 复用一阶段微扰与能量零点换算规范 |
-| DES-02 | M2-1 | Group A：最小特征宽度扫描（$w=200\to 20\ \text{nm}$） | 7 几何，2 nm，1 mT 加密，GPU | 中心核心 $N_z$、全片 $N_z$、$M_r/M_s$、$H_c$ 关系曲线 | 必做 | TODO | 均精确 $40{,}000\ \text{nm}^2$ |
-| DES-03 | M2-2 | Group B：平行窄条阵列（扫间距）+ 圆环 + 连通开槽 | 9 候选 + 2 孤立单条，2 nm，1 mT 加密，GPU | 杂散场耦合折损、连通性 vs 抗退磁收益 | 必做 | TODO | 对照同宽单条与整片基线 |
-| DES-04 | M2-3 | Group C：QAH Hall bar 拐角优化（直角/圆角/窄电极颈） | 3 几何，2 nm，1 mT 加密，GPU | 十字交叉区 $H_{d,z}$、首次成核坐标、$H_c$ 提升 | 必做 | TODO | 贴合 QAH 输运器件结构 |
-| DES-05 | M2-4 | Group D：弱 $K_u$ 临界区扫描（$4.8\text{–}8.0\times 10^4\ \text{J/m}^3$） | 5 几何 × 4 新 $K_u$，2 nm，GPU | 零场多初态、$|M_r|/M_s$、分畴边界相图 | 必做 | TODO | 升级实现原计划 `EXT-01` |
-| DES-06 | M2-5 | Group E：最优方案 1 nm GPU 复核 + 阈值/微扰 + OOMMF 2 nm 交叉验收 | 2–3 最优方案，GPU 1 nm + OOMMF 2 nm | 跨网格、跨阈值、跨求解器一致性 | 必做 | TODO | 确保一/二阶段口径完全闭环 |
-| DES-07 | M2-5 | 汇总图表、定量设计准则与 `DESIGN_RESULTS.md` | 1 套图表与总结报告 | 覆盖 D1–D3 证据与适用边界 | 必做 | TODO | 对接最终报告与答辩 PPT |
+| DES-00 | M2-0 | RTX 5070 `magnum.np` 双精度基准对标 | 方形/圆形 2 nm & 1 nm、长条 `p` 截断，GPU `fp64` | $\lvert \Delta N_z\rvert <10^{-9}$、零场弛豫、180–185 mT 区间、1 nm LLG 回退 | 必做 | **PASS** | [benchmark_magnumnp.json](../simulations/shape_design/benchmark_magnumnp.json)、[m20_reversal/](../simulations/shape_design/runs/m20_reversal/)、[fullflip_20261207_101705/RESULTS.md](../simulations/shape_design/runs/fullflip_20261207_101705/RESULTS.md)（1 nm LLG `1e-8` 60.1 min 中心成核并连续 20 点收敛）、[m20_strip_p_check.json](../simulations/shape_design/runs/m20_strip_p_check.json)（`strip_w20` `p=50` vs `100` 差 `1.36e-11` / `1.79e-10` < `1e-9`） |
+| DES-01 | M2-0 | 搭建二阶段通用几何生成器、GPU 运行器与独立验收器 | `geometries.py`、`runner.py`、`verify_m20.py` | 面积误差 $\le 0.5\%$、场能法差 $<10^{-8}$、独立 $\lvert \mathrm{d}\mathbf{m}/\mathrm{d}t\rvert$ 与 OOMMF 能量零点核对 | 必做 | **PASS** | [runs/m20_verify_report.json](../simulations/shape_design/runs/m20_verify_report.json) 90/90 全通过；`ring_w40` 加 +0.05 nm 对称偏置消除 2 nm 晶格共振，面积误差 0.16%；OOMMF 零点能量相对差 `6.95e-11` |
+| DES-02 | M2-1 | Group A：最小特征宽度扫描（$w=200\to 20\ \text{nm}$） | 7 几何，2 nm，1 mT 加密，GPU | 中心核心 $N_z$、全片 $N_z$、$M_r/M_s$、$H_c$ 关系曲线 | 必做 | **PASS** | 7/7 全部通过（0 次 BB 回退，LLG `1e-8` 成核全部收敛）；$H_c$ 由 `180–181` 单调增至 `231–232 mT`（+51 mT），见 [analysis/group_a_summary.csv](../simulations/shape_design/analysis/group_a_summary.csv) 与 [figures/group_a_width_scan.png](../simulations/shape_design/figures/group_a_width_scan.png) |
+| DES-03 | M2-2 | Group B：平行窄条阵列（扫间距）+ 圆环 + 连通开槽 | 9 候选 + 2 孤立单条 + 实心圆基准，2 nm，1 mT 加密，GPU | 杂散场耦合折损、连通性 vs 抗退磁收益 | 必做 | **PASS** | 12/12 全部通过：`ring_w40` 达 `207–208 mT`（+27 mT vs `ref_circle`，无尖角全连通且超 `strip_w40`）；`ring_w58` `197–198 mT`；`slotted_frame` `202–203 mT`；2026-12-20 补齐 4 条（两步）与 5 条（三步）阵列双支 100% 完全翻转（共追加 45 点），统一输出首次反向 / 过零 / 完全翻转三档区间 |
+| DES-04 | M2-3 | Group C：QAH Hall bar 拐角优化（直角/圆角/窄电极颈） | 3 几何，2 nm，1 mT 加密，GPU | 十字交叉区 $H_{d,z}$、首次成核坐标、$H_c$ 提升 | 必做 | **PASS** | 3/3 全部通过（0 回退）：`hallbar_sharp` 与 `hallbar_fillet` 均为 `195–196 mT`（主沟道中段起核，内凹圆角无增益）；`hallbar_narrow_probe` 将交叉区退磁超量减半，矫顽场升至 `196–197 mT` |
+| DES-05 | M2-4 | Group D：弱 $K_u$ 临界区扫描（$4.4\text{–}8.0\times 10^4\ \text{J/m}^3$） | 5 几何 × 5–6 $K_u$（共 26 组，2 nm，GPU） | 零场多初态、$\lvert M_r\rvert /M_s$、分畴边界相图 | 必做 | **PASS** | 26/26 全部收敛；直接证实 $K_u=5.2\times 10^4$ 下基准倾倒而 `ring_w40`/`hallbar_narrow_probe`/`strip_w20` 稳守满剩磁，$K_u=4.8\times 10^4$ 下唯独 `strip_w20` 维持单畴，$4.4\times 10^4$ 夹住转变 |
+| DES-06 | M2-5 | Group E：最优方案 1 nm GPU 复核 + 阈值/微扰 + OOMMF 2 nm 交叉验收 | 4 几何 GPU 16 组（1 nm 含 LLG 成核 + `0.005` + $\varepsilon=10^{-4}/10^{-2}$）+ 3 几何 OOMMF 2 nm | 跨网格、跨阈值、跨求解器与 1 nm 空间成核一致性 | 必做 | **PASS** | 19/19 全部通过：2→1 nm $\lvert \Delta N_z\rvert \le 8.8\times 10^{-4}$、$\lvert \Delta M_r/M_s\rvert \le 3.1\times 10^{-8}$；`0.005 °/ns` 与 $\varepsilon=10^{-2}$ 0 mT 变化；OOMMF 下降支 `ring_w40`/`strip_w20` 与 GPU 1 mT 区间一致；2026-12-20 补齐 1 nm 无进动 LLG 空间成核复核（条带 −250、圆环 −225、Hall bar −212 mT，叠加 M2-0 方片 −185 mT），四几何成核区域与 2 nm 一致 |
+| DES-07 | M2-5 | 汇总图表、定量设计准则与 `DESIGN_RESULTS.md` | 5 套 CSV/JSON + 5 张图 + `integrity_audit.json` + `DESIGN_RESULTS.md` | 覆盖 D1–D3 证据与适用边界 | 必做 | **PASS** | [integrity_audit.json](../simulations/shape_design/analysis/integrity_audit.json) 67/67 全通过（9,443 条 GPU 扫场记录、130 零场初态、30 OOMMF 场点、31 条 LLG 轨迹 / 124,947 采样点，0 失败）；已交付修订版 [DESIGN_RESULTS.md](../simulations/shape_design/DESIGN_RESULTS.md) 及全套 300 DPI 图表 |
 | DES-EXT | F1/F2 | 真实 QAH 低温参数迁移 / 边缘刻蚀粗糙度测试 | 按需确定 | 文献参数适用性与缺陷鲁棒性 | 可选 | CONDITIONAL | 完成 DES-07 后视时间决定 |

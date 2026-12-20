@@ -1,0 +1,142 @@
+{
+  "run_id": "hallbar_narrow_probe_2nm_Ku80k_eps0.01_tol0.01",
+  "geometry": {
+    "name": "hallbar_narrow_probe",
+    "group": "C",
+    "kind": "hallbar",
+    "description": "6-terminal Hall bar (wc=50, narrow probe wp=20, inner fillets rf=12 nm, Lc=698 nm)",
+    "params": {
+      "lc_nm": 698.0,
+      "wc_nm": 50.0,
+      "xp_nm": 121.0,
+      "wp_nm": 20.0,
+      "lp_nm": 60.0,
+      "rf_nm": 12.0
+    },
+    "box_nm": [
+      698.0,
+      170.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      349,
+      85,
+      2
+    ],
+    "origin_nm": [
+      -349.0,
+      -85.0,
+      0.0
+    ],
+    "mag_cells_2d": 9989,
+    "mag_cells_3d": 19978,
+    "area_nm2": 39956.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0011,
+    "volume_m3": 1.5982400000000003e-22,
+    "min_width_nm": 20.0,
+    "width_over_thickness": 5.0,
+    "width_over_lex": 2.126944621056223,
+    "aspect_ratio": null,
+    "recommended_p": 50
+  },
+  "p_demag": 50,
+  "ku": 80000.0,
+  "stop_deg_ns": 0.01,
+  "eps": 0.01,
+  "static": {
+    "Nx": 0.027346236337813717,
+    "Ny": 0.08570632910313761,
+    "Nz": 0.8869474345479453,
+    "max_field_energy_diff": 1.3877787807814457e-17,
+    "trace_err": 1.110334046927619e-11,
+    "core_Hd_z_mT": -361.3480589712788,
+    "core_local_Nz": 0.9585054960597417,
+    "center_Hd_z_mT": null,
+    "edge_Hd_z_mT": null,
+    "checks": {
+      "field_energy_lt_1e-8": true,
+      "trace_lt_1e-6": true
+    },
+    "elapsed_s": 0.2420752000034554
+  },
+  "hysteresis": {
+    "coarse_points": 121,
+    "coarse_all_converged": true,
+    "sat_pos_mz": 0.9999996635091196,
+    "sat_neg_mz": -0.9999996635076228,
+    "Mr_pos_over_Ms": 0.9999996414062785,
+    "Mr_neg_over_Ms": -0.9999996414061385,
+    "fallback_count": 0,
+    "refinement": {
+      "down": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          -180.0,
+          -200.0
+        ],
+        "window_5mT": [
+          -195.0,
+          -200.0
+        ],
+        "n_5mT": 4,
+        "n_1mT": 5,
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            -197.0,
+            -196.0
+          ],
+          "first_reverse_bracket_mT": [
+            -197.0,
+            -196.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      },
+      "up": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          180.0,
+          200.0
+        ],
+        "window_5mT": [
+          195.0,
+          200.0
+        ],
+        "n_5mT": 4,
+        "n_1mT": 5,
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            196.0,
+            197.0
+          ],
+          "first_reverse_bracket_mT": [
+            196.0,
+            197.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      }
+    },
+    "coercivity": {
+      "Hc_bracket_mT": [
+        196.0,
+        197.0
+      ],
+      "Hc_mid_mT": 196.5,
+      "half_width_mT": 0.5
+    }
+  },
+  "nucleation": null,
+  "total_elapsed_s": 223.65954170000623,
+  "disk_bytes": 8954167
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "shape": "hallbar_sharp",
+    "lc_nm": 560.0,
+    "wc_nm": 50.0,
+    "wp_nm": 50.0,
+    "rf_nm": 0.0,
+    "area_nm2": 40000.0,
+    "area_err_pct": 0.0,
+    "Nz_full": 0.8986345719904331,
+    "cross_Hd_z_mT": -364.6945888425969,
+    "cross_Nz": 0.9673824422470775,
+    "chan_Hd_z_mT": -357.78415428465115,
+    "chan_Nz": 0.9490519452663855,
+    "cross_minus_chan_mT": 6.9104345579457345,
+    "Hc_lo_mT": 195.0,
+    "Hc_hi_mT": 196.0,
+    "Hc_mid_mT": 195.5,
+    "llg_field_mT": -196.0,
+    "llg_min_mnorm": 0.34247377052587546,
+    "nuc_x_range_nm": [
+      -17.0,
+      17.0
+    ],
+    "nuc_y_range_nm": [
+      -24.0,
+      24.0
+    ],
+    "nuc_cells": 772,
+    "fallback_count": 0,
+    "elapsed_s": 1938.5393159000014
+  },
+  {
+    "shape": "hallbar_fillet",
+    "lc_nm": 556.0,
+    "wc_nm": 50.0,
+    "wp_nm": 50.0,
+    "rf_nm": 12.0,
+    "area_nm2": 40056.0,
+    "area_err_pct": 0.13999999999999999,
+    "Nz_full": 0.9000619415883729,
+    "cross_Hd_z_mT": -364.9627248830426,
+    "cross_Nz": 0.9680936951847317,
+    "chan_Hd_z_mT": -357.80443002598344,
+    "chan_Nz": 0.9491057283406844,
+    "cross_minus_chan_mT": 7.158294857059161,
+    "Hc_lo_mT": 195.0,
+    "Hc_hi_mT": 196.0,
+    "Hc_mid_mT": 195.5,
+    "llg_field_mT": -196.0,
+    "llg_min_mnorm": 0.35147374922190555,
+    "nuc_x_range_nm": [
+      -13.0,
+      13.0
+    ],
+    "nuc_y_range_nm": [
+      -18.0,
+      18.0
+    ],
+    "nuc_cells": 380,
+    "fallback_count": 0,
+    "elapsed_s": 2128.6669655000005
+  },
+  {
+    "shape": "hallbar_narrow_probe",
+    "lc_nm": 698.0,
+    "wc_nm": 50.0,
+    "wp_nm": 20.0,
+    "rf_nm": 12.0,
+    "area_nm2": 39956.0,
+    "area_err_pct": 0.11,
+    "Nz_full": 0.8869474345479453,
+    "cross_Hd_z_mT": -361.3480589712788,
+    "cross_Nz": 0.9585054960597417,
+    "chan_Hd_z_mT": -357.3761279543285,
+    "chan_Nz": 0.9479696218099798,
+    "cross_minus_chan_mT": 3.9719310169502933,
+    "Hc_lo_mT": 196.0,
+    "Hc_hi_mT": 197.0,
+    "Hc_mid_mT": 196.5,
+    "llg_field_mT": -197.0,
+    "llg_min_mnorm": 0.23110818938980415,
+    "nuc_x_range_nm": [
+      -6.0,
+      6.0
+    ],
+    "nuc_y_range_nm": [
+      -8.0,
+      8.0
+    ],
+    "nuc_cells": 102,
+    "fallback_count": 0,
+    "elapsed_s": 3033.390658299999
+  }
+]

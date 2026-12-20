@@ -1,0 +1,71 @@
+{
+  "run_id": "slotted_frame_2nm_Ku80k_eps0.001_tol0.01",
+  "timestamp": "2026-12-08T20:21:30",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.11.0+cu128",
+  "magnumnp_version": "2.2.0",
+  "dtype": "float64",
+  "mode": "full",
+  "p_demag": 100,
+  "material": {
+    "Ms": 300000.0,
+    "A": 5e-12,
+    "Ku": 80000.0,
+    "alpha": 0.5,
+    "gamma_G": 221000.0,
+    "l_ex_nm": 9.403159725930319
+  },
+  "protocol": {
+    "stop_deg_ns": 0.01,
+    "eps": 0.001,
+    "bb_maxiter": 20000,
+    "llg_atol": 1e-08,
+    "llg_rtol": 1e-08,
+    "llg_dt_s": 1e-11,
+    "llg_max_steps": 20000,
+    "llg_streak": 20
+  },
+  "geometry": {
+    "name": "slotted_frame",
+    "group": "B",
+    "kind": "slotted",
+    "description": "Connected slotted frame 220x220 nm (4x40nm strips, 3x20x140nm slots, 40nm bridges)",
+    "params": {
+      "lx_nm": 220.0,
+      "ly_nm": 220.0,
+      "n_strips": 4,
+      "w_strip_nm": 40.0,
+      "n_slots": 3,
+      "w_slot_nm": 20.0,
+      "l_slot_nm": 140.0,
+      "w_bridge_nm": 40.0
+    },
+    "box_nm": [
+      220.0,
+      220.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      110,
+      110,
+      2
+    ],
+    "origin_nm": [
+      -110.0,
+      -110.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 40.0,
+    "width_over_thickness": 10.0,
+    "width_over_lex": 4.253889242112446,
+    "aspect_ratio": null,
+    "recommended_p": 100
+  }
+}

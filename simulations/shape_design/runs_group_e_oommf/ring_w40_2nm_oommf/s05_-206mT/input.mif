@@ -1,0 +1,54 @@
+# MIF 2.2
+SetOptions {
+ basename run
+ scalar_output_format %.17g
+ vector_field_output_format {binary 8}
+}
+proc Ring40 {x y z} {
+ set dx [expr {($x-0.5)*364}]
+ set dy [expr {($y-0.5)*364}]
+ set r2 [expr {$dx*$dx+$dy*$dy}]
+ if {$r2 >= 19614.002500000002 && $r2 < 32346.397947351626} {return 1}
+ return 0
+}
+Specify Oxs_ScriptAtlas:atlas {
+ xrange {-1.8200000000000002e-07 1.8200000000000002e-07}
+ yrange {-1.8200000000000002e-07 1.8200000000000002e-07}
+ zrange {0 4e-9}
+ regions {film}
+ script Ring40
+}
+Specify Oxs_RectangularMesh:mesh {
+ cellsize {2.0000000000000001e-09 2.0000000000000001e-09 2.0000000000000001e-09}
+ atlas :atlas
+}
+Specify Oxs_Demag:demag {}
+Specify Oxs_UniformExchange:exchange { A 5e-12 }
+Specify Oxs_UniaxialAnisotropy:anisotropy { K1 80000.0 axis {0 0 1} }
+Specify Oxs_FixedZeeman:zeeman { field {0 0 -163929.59138465222} }
+Specify Oxs_RungeKuttaEvolve:evolve {
+ alpha 0.5
+ gamma_G 221000.0
+ do_precess 0
+ method rkf54
+ relative_step_error 1e-7
+ 
+}
+Specify Oxs_TimeDriver {
+ evolver :evolve
+ mesh :mesh
+ Ms { Oxs_AtlasScalarField { atlas :atlas default_value 0 values { film 300000.0 } } }
+ m0 { Oxs_FileVectorField { atlas :atlas norm 1 file initial.omf } }
+ stopping_dm_dt 0.01
+ stage_iteration_limit 150000
+ total_iteration_limit 150000
+ stage_count 1
+ checkpoint_interval -1
+ normalize_aveM_output 1
+}
+Destination archive mmArchive
+Schedule DataTable archive Step 100
+Schedule DataTable archive Done
+Schedule Oxs_TimeDriver::Spin archive Done
+Schedule Oxs_Demag:demag:Field archive Done
+Schedule {Oxs_RungeKuttaEvolve:evolve:Total field} archive Done

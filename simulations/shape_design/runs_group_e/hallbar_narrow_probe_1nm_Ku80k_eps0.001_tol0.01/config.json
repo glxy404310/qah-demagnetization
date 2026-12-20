@@ -1,0 +1,69 @@
+{
+  "run_id": "hallbar_narrow_probe_1nm_Ku80k_eps0.001_tol0.01",
+  "timestamp": "2026-12-09T13:00:23",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.11.0+cu128",
+  "magnumnp_version": "2.2.0",
+  "dtype": "float64",
+  "mode": "hysteresis",
+  "p_demag": 50,
+  "material": {
+    "Ms": 300000.0,
+    "A": 5e-12,
+    "Ku": 80000.0,
+    "alpha": 0.5,
+    "gamma_G": 221000.0,
+    "l_ex_nm": 9.403159725930319
+  },
+  "protocol": {
+    "stop_deg_ns": 0.01,
+    "eps": 0.001,
+    "bb_maxiter": 100000,
+    "llg_atol": 1e-08,
+    "llg_rtol": 1e-08,
+    "llg_dt_s": 1e-11,
+    "llg_max_steps": 20000,
+    "llg_streak": 20
+  },
+  "geometry": {
+    "name": "hallbar_narrow_probe",
+    "group": "C",
+    "kind": "hallbar",
+    "description": "6-terminal Hall bar (wc=50, narrow probe wp=20, inner fillets rf=12 nm, Lc=698 nm)",
+    "params": {
+      "lc_nm": 698.0,
+      "wc_nm": 50.0,
+      "xp_nm": 121.0,
+      "wp_nm": 20.0,
+      "lp_nm": 60.0,
+      "rf_nm": 12.0
+    },
+    "box_nm": [
+      698.0,
+      170.0,
+      4.0
+    ],
+    "cell_nm": 1.0,
+    "mesh_n": [
+      698,
+      170,
+      4
+    ],
+    "origin_nm": [
+      -349.0,
+      -85.0,
+      0.0
+    ],
+    "mag_cells_2d": 39956,
+    "mag_cells_3d": 159824,
+    "area_nm2": 39956.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0011,
+    "volume_m3": 1.5982400000000003e-22,
+    "min_width_nm": 20.0,
+    "width_over_thickness": 5.0,
+    "width_over_lex": 2.126944621056223,
+    "aspect_ratio": null,
+    "recommended_p": 50
+  }
+}

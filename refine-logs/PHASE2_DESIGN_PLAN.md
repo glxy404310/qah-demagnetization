@@ -1,7 +1,7 @@
 # QAH 相关铁磁薄膜二阶段计划：面向稳定面外磁化的形状优化设计
 
 **日期：2026-11-24（Asia/Shanghai）**  
-**当前状态：仅完成方案编写与 GPU 基准校验，尚未启动二阶段批量仿真。**  
+**当前状态：已完成 M2-0 至 M2-5 全部必做仿真与终验，Group F 可选扩展未启动，详见 [PHASE2_TRACKER.md](PHASE2_TRACKER.md) 与 [DESIGN_RESULTS.md](../simulations/shape_design/DESIGN_RESULTS.md)。**<br>
 **前置基础：** 第一阶段三基础形状对比（P0–P4）已全部通过验收，详见 [一阶段结果与机制分析](../simulations/shape_comparison/RESULTS.md) 与 [最终核验清单](../simulations/shape_comparison/validation/FINAL_CHECKLIST.md)。
 
 ---

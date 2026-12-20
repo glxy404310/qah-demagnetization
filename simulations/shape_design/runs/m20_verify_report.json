@@ -1,0 +1,1012 @@
+{
+  "masks": {
+    "ref_square": {
+      "2nm": {
+        "mesh_n": [
+          100,
+          100,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 1900
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          200,
+          200,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 6876
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "ref_rect4": {
+      "2nm": {
+        "mesh_n": [
+          200,
+          50,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 2400
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          400,
+          100,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 8676
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "strip_w80": {
+      "2nm": {
+        "mesh_n": [
+          250,
+          40,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 2800
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          500,
+          80,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 10116
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "strip_w50": {
+      "2nm": {
+        "mesh_n": [
+          400,
+          25,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 70,
+          "edge": 4150
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          800,
+          50,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 14976
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "strip_w40": {
+      "2nm": {
+        "mesh_n": [
+          500,
+          20,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 5100
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          1000,
+          40,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 18396
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "strip_w32": {
+      "2nm": {
+        "mesh_n": [
+          625,
+          16,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 70,
+          "edge": 6310
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          1250,
+          32,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 22752
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "strip_w20": {
+      "2nm": {
+        "mesh_n": [
+          1000,
+          10,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 10000
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          2000,
+          20,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 36036
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "ref_circle": {
+      "2nm": {
+        "mesh_n": [
+          114,
+          114,
+          2
+        ],
+        "area_nm2": 39936.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0016,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 9984,
+          "center_point": 4,
+          "core": 68,
+          "edge": 1572
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          228,
+          228,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 40000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 6396
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "iso_400x20": {
+      "2nm": {
+        "mesh_n": [
+          200,
+          10,
+          2
+        ],
+        "area_nm2": 8000.0,
+        "target_area_nm2": 8000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 2000,
+          "center_point": 4,
+          "core": 68,
+          "edge": 2000
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          400,
+          20,
+          4
+        ],
+        "area_nm2": 8000.0,
+        "target_area_nm2": 8000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 8000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 7236
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "iso_200x50": {
+      "2nm": {
+        "mesh_n": [
+          100,
+          25,
+          2
+        ],
+        "area_nm2": 10000.0,
+        "target_area_nm2": 10000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 2500,
+          "center_point": 4,
+          "core": 70,
+          "edge": 1150
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          200,
+          50,
+          4
+        ],
+        "area_nm2": 10000.0,
+        "target_area_nm2": 10000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "center_point": 4,
+          "core": 276,
+          "edge": 4176
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "ring_w58": {
+      "2nm": {
+        "mesh_n": [
+          140,
+          140,
+          2
+        ],
+        "area_nm2": 40016.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0004,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10004,
+          "midline_band": 1620,
+          "edge": 3260
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          280,
+          280,
+          4
+        ],
+        "area_nm2": 39988.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0003,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 39988,
+          "midline_band": 6484,
+          "edge": 12884
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "ring_w40": {
+      "2nm": {
+        "mesh_n": [
+          182,
+          182,
+          2
+        ],
+        "area_nm2": 40064.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0016,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10016,
+          "midline_band": 2364,
+          "edge": 4740
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          364,
+          364,
+          4
+        ],
+        "area_nm2": 40016.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0004,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40016,
+          "midline_band": 9456,
+          "edge": 18948
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_5x400x20_g10": {
+      "2nm": {
+        "mesh_n": [
+          200,
+          70,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2000,
+          "strip_0_core": 68,
+          "strip_1": 2000,
+          "strip_1_core": 68,
+          "strip_2": 2000,
+          "strip_2_core": 68,
+          "strip_3": 2000,
+          "strip_3_core": 68,
+          "strip_4": 2000,
+          "strip_4_core": 68,
+          "core": 68,
+          "outer_core": 136
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          400,
+          140,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 8000,
+          "strip_0_core": 276,
+          "strip_1": 8000,
+          "strip_1_core": 276,
+          "strip_2": 8000,
+          "strip_2_core": 276,
+          "strip_3": 8000,
+          "strip_3_core": 276,
+          "strip_4": 8000,
+          "strip_4_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_4x200x50_g10": {
+      "2nm": {
+        "mesh_n": [
+          100,
+          115,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2500,
+          "strip_0_core": 70,
+          "strip_1": 2500,
+          "strip_1_core": 70,
+          "strip_2": 2500,
+          "strip_2_core": 70,
+          "strip_3": 2500,
+          "strip_3_core": 70,
+          "core": 70,
+          "outer_core": 140
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          200,
+          230,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 10000,
+          "strip_0_core": 276,
+          "strip_1": 10000,
+          "strip_1_core": 276,
+          "strip_2": 10000,
+          "strip_2_core": 276,
+          "strip_3": 10000,
+          "strip_3_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_5x400x20_g20": {
+      "2nm": {
+        "mesh_n": [
+          200,
+          90,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2000,
+          "strip_0_core": 68,
+          "strip_1": 2000,
+          "strip_1_core": 68,
+          "strip_2": 2000,
+          "strip_2_core": 68,
+          "strip_3": 2000,
+          "strip_3_core": 68,
+          "strip_4": 2000,
+          "strip_4_core": 68,
+          "core": 68,
+          "outer_core": 136
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          400,
+          180,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 8000,
+          "strip_0_core": 276,
+          "strip_1": 8000,
+          "strip_1_core": 276,
+          "strip_2": 8000,
+          "strip_2_core": 276,
+          "strip_3": 8000,
+          "strip_3_core": 276,
+          "strip_4": 8000,
+          "strip_4_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_4x200x50_g20": {
+      "2nm": {
+        "mesh_n": [
+          100,
+          130,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2500,
+          "strip_0_core": 70,
+          "strip_1": 2500,
+          "strip_1_core": 70,
+          "strip_2": 2500,
+          "strip_2_core": 70,
+          "strip_3": 2500,
+          "strip_3_core": 70,
+          "core": 70,
+          "outer_core": 140
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          200,
+          260,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 10000,
+          "strip_0_core": 276,
+          "strip_1": 10000,
+          "strip_1_core": 276,
+          "strip_2": 10000,
+          "strip_2_core": 276,
+          "strip_3": 10000,
+          "strip_3_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_5x400x20_g40": {
+      "2nm": {
+        "mesh_n": [
+          200,
+          130,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2000,
+          "strip_0_core": 68,
+          "strip_1": 2000,
+          "strip_1_core": 68,
+          "strip_2": 2000,
+          "strip_2_core": 68,
+          "strip_3": 2000,
+          "strip_3_core": 68,
+          "strip_4": 2000,
+          "strip_4_core": 68,
+          "core": 68,
+          "outer_core": 136
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          400,
+          260,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 8000,
+          "strip_0_core": 276,
+          "strip_1": 8000,
+          "strip_1_core": 276,
+          "strip_2": 8000,
+          "strip_2_core": 276,
+          "strip_3": 8000,
+          "strip_3_core": 276,
+          "strip_4": 8000,
+          "strip_4_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    },
+    "array_4x200x50_g40": {
+      "2nm": {
+        "mesh_n": [
+          100,
+          160,
+          2
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 100,
+        "region_counts": {
+          "full_film": 10000,
+          "strip_0": 2500,
+          "strip_0_core": 70,
+          "strip_1": 2500,
+          "strip_1_core": 70,
+          "strip_2": 2500,
+          "strip_2_core": 70,
+          "strip_3": 2500,
+          "strip_3_core": 70,
+          "core": 70,
+          "outer_core": 140
+        },
+        "area_ok": true,
+        "regions_ok": true
+      },
+      "1nm": {
+        "mesh_n": [
+          200,
+          320,
+          4
+        ],
+        "area_nm2": 40000.0,
+        "target_area_nm2": 40000.0,
+        "area_rel_err": 0.0,
+        "recommended_p": 50,
+        "region_counts": {
+          "full_film": 40000,
+          "strip_0": 10000,
+          "strip_0_core": 276,
+          "strip_1": 10000,
+          "strip_1_core": 276,
+          "strip_2": 10000,
+          "strip_2_core": 276,
+          "strip_3": 10000,
+          "strip_3_core": 276,
+          "core": 276,
+          "outer_core": 552
+        },
+        "area_ok": true,
+        "regions_ok": true
+      }
+    }
+  },
+  "static": {
+    "ref_square": {
+      "Nx": 0.029568912837837778,
+      "Ny": 0.029568912837872975,
+      "Nz": 0.9408621743243539,
+      "max_field_energy_diff": 1.1102230246251565e-16,
+      "trace_err": 6.461498003318411e-14,
+      "analytic": {
+        "Nx": 0.029568912837833375,
+        "Ny": 0.029568912837833375,
+        "Nz": 0.9408621743243292,
+        "max_abs_err": 3.960026750959855e-14
+      },
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true,
+        "analytic_lt_1e-4": true
+      }
+    },
+    "ref_rect4": {
+      "Nx": 0.013690285000128869,
+      "Ny": 0.057140628366159955,
+      "Nz": 0.9291690866354644,
+      "max_field_energy_diff": 2.220446049250313e-16,
+      "trace_err": 1.7532642004880472e-12,
+      "analytic": {
+        "Nx": 0.013690284965607003,
+        "Ny": 0.05714062838084947,
+        "Nz": 0.9291690866535554,
+        "max_abs_err": 3.4521866268399926e-11
+      },
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true,
+        "analytic_lt_1e-4": true
+      }
+    },
+    "strip_w20": {
+      "Nx": 0.0018223804013537616,
+      "Ny": 0.19756879775647646,
+      "Nz": 0.8006088218412343,
+      "max_field_energy_diff": 3.3306690738754696e-16,
+      "trace_err": 9.35473920549157e-13,
+      "analytic": {
+        "Nx": 0.0018223804036084335,
+        "Ny": 0.19756879775495495,
+        "Nz": 0.8006088218391832,
+        "max_abs_err": 2.254671926590901e-12
+      },
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true,
+        "analytic_lt_1e-4": true
+      }
+    },
+    "ref_circle": {
+      "Nx": 0.02801812610635284,
+      "Ny": 0.028018126106351803,
+      "Nz": 0.9439637477877348,
+      "max_field_energy_diff": 3.3306690738754696e-16,
+      "trace_err": 4.3942627314663696e-13,
+      "analytic": null,
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true
+      }
+    },
+    "array_5x400x20_g10": {
+      "Nx": 0.011623632408276829,
+      "Ny": 0.15983347834581269,
+      "Nz": 0.8285428892349491,
+      "max_field_energy_diff": 1.1102230246251565e-16,
+      "trace_err": 1.0961342944426633e-11,
+      "analytic": null,
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true
+      }
+    },
+    "ring_w40": {
+      "Nx": 0.06131169230492052,
+      "Ny": 0.06131169231286681,
+      "Nz": 0.8773766153623076,
+      "max_field_energy_diff": 2.220446049250313e-16,
+      "trace_err": 1.990507758620197e-11,
+      "analytic": null,
+      "checks": {
+        "field_energy_lt_1e-8": true,
+        "trace_lt_1e-6": true
+      }
+    }
+  },
+  "oommf_zero_point": {
+    "energy_mnp_J": -4.287418191377215e-18,
+    "energy_oommf_J": 8.512581808622788e-18,
+    "ref_oommf_E_J": 8.5125818092142e-18,
+    "rel_E_err": 6.947498409875662e-11,
+    "mean_mz": 0.9999998468574759,
+    "ref_oommf_mz": 0.9999998468174442,
+    "abs_mz_err": 4.003164466581666e-11,
+    "rate_deg_ns": 0.0039949112631729455,
+    "converged": true
+  },
+  "all_passed": true,
+  "checks": {
+    "mask_ref_square_2nm_area": true,
+    "mask_ref_square_2nm_regions": true,
+    "mask_ref_square_1nm_area": true,
+    "mask_ref_square_1nm_regions": true,
+    "mask_ref_rect4_2nm_area": true,
+    "mask_ref_rect4_2nm_regions": true,
+    "mask_ref_rect4_1nm_area": true,
+    "mask_ref_rect4_1nm_regions": true,
+    "mask_strip_w80_2nm_area": true,
+    "mask_strip_w80_2nm_regions": true,
+    "mask_strip_w80_1nm_area": true,
+    "mask_strip_w80_1nm_regions": true,
+    "mask_strip_w50_2nm_area": true,
+    "mask_strip_w50_2nm_regions": true,
+    "mask_strip_w50_1nm_area": true,
+    "mask_strip_w50_1nm_regions": true,
+    "mask_strip_w40_2nm_area": true,
+    "mask_strip_w40_2nm_regions": true,
+    "mask_strip_w40_1nm_area": true,
+    "mask_strip_w40_1nm_regions": true,
+    "mask_strip_w32_2nm_area": true,
+    "mask_strip_w32_2nm_regions": true,
+    "mask_strip_w32_1nm_area": true,
+    "mask_strip_w32_1nm_regions": true,
+    "mask_strip_w20_2nm_area": true,
+    "mask_strip_w20_2nm_regions": true,
+    "mask_strip_w20_1nm_area": true,
+    "mask_strip_w20_1nm_regions": true,
+    "mask_ref_circle_2nm_area": true,
+    "mask_ref_circle_2nm_regions": true,
+    "mask_ref_circle_1nm_area": true,
+    "mask_ref_circle_1nm_regions": true,
+    "mask_iso_400x20_2nm_area": true,
+    "mask_iso_400x20_2nm_regions": true,
+    "mask_iso_400x20_1nm_area": true,
+    "mask_iso_400x20_1nm_regions": true,
+    "mask_iso_200x50_2nm_area": true,
+    "mask_iso_200x50_2nm_regions": true,
+    "mask_iso_200x50_1nm_area": true,
+    "mask_iso_200x50_1nm_regions": true,
+    "mask_ring_w58_2nm_area": true,
+    "mask_ring_w58_2nm_regions": true,
+    "mask_ring_w58_1nm_area": true,
+    "mask_ring_w58_1nm_regions": true,
+    "mask_ring_w40_2nm_area": true,
+    "mask_ring_w40_2nm_regions": true,
+    "mask_ring_w40_1nm_area": true,
+    "mask_ring_w40_1nm_regions": true,
+    "mask_array_5x400x20_g10_2nm_area": true,
+    "mask_array_5x400x20_g10_2nm_regions": true,
+    "mask_array_5x400x20_g10_1nm_area": true,
+    "mask_array_5x400x20_g10_1nm_regions": true,
+    "mask_array_4x200x50_g10_2nm_area": true,
+    "mask_array_4x200x50_g10_2nm_regions": true,
+    "mask_array_4x200x50_g10_1nm_area": true,
+    "mask_array_4x200x50_g10_1nm_regions": true,
+    "mask_array_5x400x20_g20_2nm_area": true,
+    "mask_array_5x400x20_g20_2nm_regions": true,
+    "mask_array_5x400x20_g20_1nm_area": true,
+    "mask_array_5x400x20_g20_1nm_regions": true,
+    "mask_array_4x200x50_g20_2nm_area": true,
+    "mask_array_4x200x50_g20_2nm_regions": true,
+    "mask_array_4x200x50_g20_1nm_area": true,
+    "mask_array_4x200x50_g20_1nm_regions": true,
+    "mask_array_5x400x20_g40_2nm_area": true,
+    "mask_array_5x400x20_g40_2nm_regions": true,
+    "mask_array_5x400x20_g40_1nm_area": true,
+    "mask_array_5x400x20_g40_1nm_regions": true,
+    "mask_array_4x200x50_g40_2nm_area": true,
+    "mask_array_4x200x50_g40_2nm_regions": true,
+    "mask_array_4x200x50_g40_1nm_area": true,
+    "mask_array_4x200x50_g40_1nm_regions": true,
+    "static_ref_square_field_energy_lt_1e-8": true,
+    "static_ref_square_trace_lt_1e-6": true,
+    "static_ref_square_analytic_lt_1e-4": true,
+    "static_ref_rect4_field_energy_lt_1e-8": true,
+    "static_ref_rect4_trace_lt_1e-6": true,
+    "static_ref_rect4_analytic_lt_1e-4": true,
+    "static_strip_w20_field_energy_lt_1e-8": true,
+    "static_strip_w20_trace_lt_1e-6": true,
+    "static_strip_w20_analytic_lt_1e-4": true,
+    "static_ref_circle_field_energy_lt_1e-8": true,
+    "static_ref_circle_trace_lt_1e-6": true,
+    "static_array_5x400x20_g10_field_energy_lt_1e-8": true,
+    "static_array_5x400x20_g10_trace_lt_1e-6": true,
+    "static_ring_w40_field_energy_lt_1e-8": true,
+    "static_ring_w40_trace_lt_1e-6": true,
+    "oommf_energy_match": true,
+    "oommf_mz_match": true,
+    "oommf_converged": true
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "run_id": "strip_w20_2nm_Ku80k_groupD",
+  "timestamp": "2026-12-09T07:41:14",
+  "shape": "strip_w20",
+  "cell_nm": 2.0,
+  "ku": 80000.0,
+  "p_demag": 50,
+  "geometry": {
+    "name": "strip_w20",
+    "group": "A",
+    "kind": "rect",
+    "description": "Equal-area narrowest strip 2000x20x4 nm",
+    "params": {
+      "lx_nm": 2000.0,
+      "ly_nm": 20.0
+    },
+    "box_nm": [
+      2000.0,
+      20.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      1000,
+      10,
+      2
+    ],
+    "origin_nm": [
+      -1000.0,
+      -10.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 20.0,
+    "width_over_thickness": 5.0,
+    "width_over_lex": 2.126944621056223,
+    "aspect_ratio": 100.0,
+    "recommended_p": 50
+  },
+  "zero_multistate": {
+    "lowest_energy_state": "near_plus_x",
+    "lowest_energy_density_J_m3": 45269.157934557086,
+    "lowest_mean_mz": 0.9999992645911598,
+    "lowest_mean_abs_mz": 0.9999992645911596,
+    "lowest_reversed_frac": 0.0,
+    "states": {
+      "near_plus_z": {
+        "mean_mz": 0.9999992645818538,
+        "mean_abs_mz": 0.9999992645818538,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 45269.15793521462,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "near_plus_x": {
+        "mean_mz": 0.9999992645911598,
+        "mean_abs_mz": 0.9999992645911596,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 45269.157934557086,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "near_plus_y": {
+        "mean_mz": 0.99999926459009,
+        "mean_abs_mz": 0.99999926459009,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 45269.15793466184,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "two_domain": {
+        "mean_mz": -5.570932604115342e-16,
+        "mean_abs_mz": 0.9930208522636782,
+        "reversed_frac": 0.5,
+        "energy_density_J_m3": 46168.719253373914,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "random_seed11": {
+        "mean_mz": 0.9999992645900614,
+        "mean_abs_mz": 0.9999992645900615,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 45269.157934591836,
+        "converged": true,
+        "solver": "MinimizerBB"
+      }
+    }
+  },
+  "hysteresis": {
+    "coarse_all_converged": true,
+    "Mr_pos_over_Ms": 0.9999992645916129,
+    "Mr_pos_abs_mz": 0.9999992645916129,
+    "Mr_pos_rev_frac": 0.0,
+    "Mr_neg_over_Ms": -0.9999992645884889,
+    "fallback_count": 0,
+    "refinement": {
+      "down": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          -220.0,
+          -240.0
+        ],
+        "window_5mT": [
+          -230.0,
+          -235.0
+        ],
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            -232.0,
+            -231.0
+          ],
+          "first_reverse_bracket_mT": [
+            -232.0,
+            -231.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      },
+      "up": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          220.0,
+          240.0
+        ],
+        "window_5mT": [
+          230.0,
+          235.0
+        ],
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            231.0,
+            232.0
+          ],
+          "first_reverse_bracket_mT": [
+            231.0,
+            232.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      }
+    },
+    "coercivity": {
+      "Hc_bracket_mT": [
+        231.0,
+        232.0
+      ],
+      "Hc_mid_mT": 231.5
+    }
+  },
+  "total_elapsed_s": 101.54734930000268
+}

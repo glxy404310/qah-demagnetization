@@ -1,0 +1,33 @@
+{
+  "b_target_mT": -231.0,
+  "seeded": true,
+  "eps": 0.001,
+  "atol": 1e-08,
+  "rtol": 1e-08,
+  "dt_ps": 10.0,
+  "converged_sustained": true,
+  "llg_flipped": false,
+  "llg_any_reversed": false,
+  "total_steps": 159,
+  "total_time_ps": 1590,
+  "elapsed_s": 46.07152219999989,
+  "max_step_dE_J": 0.0,
+  "min_mean_m_norm": 0.9999990603562319,
+  "min_mean_m_norm_step": 159,
+  "final_mean_mz": 0.9999978513260812,
+  "final_rate_deg_ns": 0.00918030366383133,
+  "final_energy_oommf_J": 1.834335611505358e-17,
+  "final_max_norm_err": 1.1102230246251565e-16,
+  "snapshots": {
+    "converged": {
+      "file": "nuc_converged.npy",
+      "step": 159,
+      "time_ps": 1590,
+      "mean_mz": 0.9999978513260812,
+      "mean_m_norm": 0.9999990603562319,
+      "reversed_cells": 0,
+      "rate_deg_ns": 0.00918030366383133,
+      "max_norm_err": 1.1102230246251565e-16
+    }
+  }
+}

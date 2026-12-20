@@ -1,0 +1,168 @@
+{
+  "run_id": "hallbar_narrow_probe_2nm_Ku56k_groupD",
+  "timestamp": "2026-12-09T08:36:19",
+  "shape": "hallbar_narrow_probe",
+  "cell_nm": 2.0,
+  "ku": 56000.0,
+  "p_demag": 50,
+  "geometry": {
+    "name": "hallbar_narrow_probe",
+    "group": "C",
+    "kind": "hallbar",
+    "description": "6-terminal Hall bar (wc=50, narrow probe wp=20, inner fillets rf=12 nm, Lc=698 nm)",
+    "params": {
+      "lc_nm": 698.0,
+      "wc_nm": 50.0,
+      "xp_nm": 121.0,
+      "wp_nm": 20.0,
+      "lp_nm": 60.0,
+      "rf_nm": 12.0
+    },
+    "box_nm": [
+      698.0,
+      170.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      349,
+      85,
+      2
+    ],
+    "origin_nm": [
+      -349.0,
+      -85.0,
+      0.0
+    ],
+    "mag_cells_2d": 9989,
+    "mag_cells_3d": 19978,
+    "area_nm2": 39956.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0011,
+    "volume_m3": 1.5982400000000003e-22,
+    "min_width_nm": 20.0,
+    "width_over_thickness": 5.0,
+    "width_over_lex": 2.126944621056223,
+    "aspect_ratio": null,
+    "recommended_p": 50
+  },
+  "zero_multistate": {
+    "lowest_energy_state": "near_plus_y",
+    "lowest_energy_density_J_m3": 50153.63967902708,
+    "lowest_mean_mz": 0.999999635091998,
+    "lowest_mean_abs_mz": 0.999999635091998,
+    "lowest_reversed_frac": 0.0,
+    "states": {
+      "near_plus_z": {
+        "mean_mz": 0.9999996349918523,
+        "mean_abs_mz": 0.9999996349918523,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 50153.63967976141,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "near_plus_x": {
+        "mean_mz": 0.9999996349954564,
+        "mean_abs_mz": 0.9999996349954566,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 50153.639679719956,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "near_plus_y": {
+        "mean_mz": 0.999999635091998,
+        "mean_abs_mz": 0.999999635091998,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 50153.63967902708,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "two_domain": {
+        "mean_mz": -1.514066788763259e-16,
+        "mean_abs_mz": 0.9652816827590832,
+        "reversed_frac": 0.4999499449394334,
+        "energy_density_J_m3": 51145.46405385125,
+        "converged": true,
+        "solver": "MinimizerBB"
+      },
+      "random_seed11": {
+        "mean_mz": 0.9999996350444826,
+        "mean_abs_mz": 0.9999996350444826,
+        "reversed_frac": 0.0,
+        "energy_density_J_m3": 50153.6396793403,
+        "converged": true,
+        "solver": "MinimizerBB"
+      }
+    }
+  },
+  "hysteresis": {
+    "coarse_all_converged": true,
+    "Mr_pos_over_Ms": 0.9999996349012066,
+    "Mr_pos_abs_mz": 0.9999996349012068,
+    "Mr_pos_rev_frac": 0.0,
+    "Mr_neg_over_Ms": -0.9999996349676674,
+    "fallback_count": 0,
+    "refinement": {
+      "down": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          -20.0,
+          -40.0
+        ],
+        "window_5mT": [
+          -35.0,
+          -40.0
+        ],
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            -37.0,
+            -36.0
+          ],
+          "first_reverse_bracket_mT": [
+            -37.0,
+            -36.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      },
+      "up": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          20.0,
+          40.0
+        ],
+        "window_5mT": [
+          35.0,
+          40.0
+        ],
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            36.0,
+            37.0
+          ],
+          "first_reverse_bracket_mT": [
+            36.0,
+            37.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      }
+    },
+    "coercivity": {
+      "Hc_bracket_mT": [
+        36.0,
+        37.0
+      ],
+      "Hc_mid_mT": 36.5
+    }
+  },
+  "total_elapsed_s": 276.2084679000109
+}

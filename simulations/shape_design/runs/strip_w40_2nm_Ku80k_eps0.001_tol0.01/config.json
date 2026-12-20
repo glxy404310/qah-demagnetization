@@ -1,0 +1,65 @@
+{
+  "run_id": "strip_w40_2nm_Ku80k_eps0.001_tol0.01",
+  "timestamp": "2026-12-08T17:34:38",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.11.0+cu128",
+  "magnumnp_version": "2.2.0",
+  "dtype": "float64",
+  "mode": "full",
+  "p_demag": 50,
+  "material": {
+    "Ms": 300000.0,
+    "A": 5e-12,
+    "Ku": 80000.0,
+    "alpha": 0.5,
+    "gamma_G": 221000.0,
+    "l_ex_nm": 9.403159725930319
+  },
+  "protocol": {
+    "stop_deg_ns": 0.01,
+    "eps": 0.001,
+    "bb_maxiter": 20000,
+    "llg_atol": 1e-08,
+    "llg_rtol": 1e-08,
+    "llg_dt_s": 1e-11,
+    "llg_max_steps": 20000,
+    "llg_streak": 20
+  },
+  "geometry": {
+    "name": "strip_w40",
+    "group": "A",
+    "kind": "rect",
+    "description": "Equal-area strip 1000x40x4 nm",
+    "params": {
+      "lx_nm": 1000.0,
+      "ly_nm": 40.0
+    },
+    "box_nm": [
+      1000.0,
+      40.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      500,
+      20,
+      2
+    ],
+    "origin_nm": [
+      -500.0,
+      -20.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 40.0,
+    "width_over_thickness": 10.0,
+    "width_over_lex": 4.253889242112446,
+    "aspect_ratio": 25.0,
+    "recommended_p": 50
+  }
+}

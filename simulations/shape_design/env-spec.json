@@ -1,0 +1,47 @@
+{
+  "observed_on": "2026-12-20",
+  "provider": "local-windows-gpu",
+  "os": "Windows 11 x64 (10.0.26200)",
+  "path_base": "repository root",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070",
+    "driver_version": "610.62",
+    "memory_total_mib": 12227,
+    "compute_capability": "12.0",
+    "source": "nvidia-smi --query-gpu=name,driver_version,memory.total,compute_cap --format=csv"
+  },
+  "python": "3.13.9",
+  "interpreter": ".venv-gpu/Scripts/python.exe",
+  "requirements": "simulations/shape_design/requirements-gpu.txt",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "solver": "magnum.np",
+  "magnumnp": "2.2.0",
+  "environment": {
+    "TORCH_COMPILE_DISABLE": "1"
+  },
+  "device": "cuda:0",
+  "dtype": "torch.float64",
+  "demag_p": {
+    "implementation": "simulations/shape_design/geometries.py:default_demag_p",
+    "max_mesh_dimension_cells_le_256": 100,
+    "max_mesh_dimension_cells_gt_256": 50,
+    "verification": "simulations/shape_design/runs/m20_strip_p_check.json"
+  },
+  "cross_validation": {
+    "solver": "OOMMF 2.0b0",
+    "threads": 8,
+    "interpreter": ".venv/Scripts/python.exe",
+    "environment_spec": "simulations/shape_comparison/env-spec.json",
+    "entrypoint": "simulations/shape_design/run_group_e_oommf.py",
+    "runtime": "simulations/shape_comparison/runtime.py",
+    "ovf_writer": "simulations/shape_comparison/simulate.py",
+    "output_reader": "simulations/baseline/analyze.py",
+    "tcl": "D:/Git/mingw64/bin/tclsh.exe",
+    "oommf": ".tools/oommf20b0/oommf/oommf.tcl",
+    "dll_directory": ".tools/oommf-runtime",
+    "mesh_nm": 2,
+    "shapes": ["ref_square", "strip_w20", "ring_w40"],
+    "branch": "descending"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "shape": "hallbar_sharp",
+  "cell_nm": 2.0,
+  "area_nm2": 40000.0,
+  "volume_m3": 1.6000000000000004e-22,
+  "Nx_field": 0.032238130985382626,
+  "Nx_energy": 0.03223813098538262,
+  "Ed_x_J": 2.916837373427965e-19,
+  "Ny_field": 0.06912729700963144,
+  "Ny_energy": 0.06912729700963142,
+  "Ed_y_J": 6.254490483122994e-19,
+  "Nz_field": 0.8986345719904331,
+  "Nz_energy": 0.8986345719904331,
+  "Ed_z_J": 8.130654056293235e-18,
+  "elapsed_s": 0.26874279999901773,
+  "trace_field": 0.9999999999854471,
+  "trace_err": 1.4552914429089014e-11,
+  "max_field_energy_diff": 1.3877787807814457e-17,
+  "checks": {
+    "field_energy_lt_1e-8": true,
+    "trace_lt_1e-6": true
+  },
+  "regions": {
+    "full_film": {
+      "cell_count": 10000,
+      "volume_fraction": 1.0,
+      "mean_Hd_z_mT": -338.77725234555135,
+      "local_Nz": 0.8986345719904331,
+      "p05_mT": -363.50307657867023,
+      "p50_mT": -352.30759192033713,
+      "p95_mT": -250.81010586198198,
+      "min_mT": -364.8591395130153,
+      "max_mT": -177.0154397522715,
+      "note": "all magnetic cells"
+    },
+    "cross_center": {
+      "cell_count": 138,
+      "volume_fraction": 0.0138,
+      "mean_Hd_z_mT": -364.6945888425969,
+      "local_Nz": 0.9673824422470775,
+      "p05_mT": -364.8437355604154,
+      "p50_mT": -364.7051888003726,
+      "p95_mT": -364.54401059436003,
+      "min_mT": -364.8591395130153,
+      "max_mT": -364.53321706479517,
+      "note": "Hall cross centers (+/-121.0,0), r<=l_ex"
+    },
+    "core": {
+      "cell_count": 138,
+      "volume_fraction": 0.0138,
+      "mean_Hd_z_mT": -364.6945888425969,
+      "local_Nz": 0.9673824422470775,
+      "p05_mT": -364.8437355604154,
+      "p50_mT": -364.7051888003726,
+      "p95_mT": -364.54401059436003,
+      "min_mT": -364.8591395130153,
+      "max_mT": -364.53321706479517,
+      "note": "alias for Hall cross centers"
+    },
+    "channel_mid": {
+      "cell_count": 70,
+      "volume_fraction": 0.007,
+      "mean_Hd_z_mT": -357.78415428465115,
+      "local_Nz": 0.9490519452663855,
+      "p05_mT": -358.43985889929866,
+      "p50_mT": -357.94428924622065,
+      "p95_mT": -356.2989884535453,
+      "min_mT": -358.44803225014255,
+      "max_mT": -356.2983040560339,
+      "note": "main channel midpoint (0,0), r<=l_ex"
+    },
+    "probe_mid": {
+      "cell_count": 280,
+      "volume_fraction": 0.028,
+      "mean_Hd_z_mT": -356.5392280500642,
+      "local_Nz": 0.945749675865969,
+      "p05_mT": -358.73864424582837,
+      "p50_mT": -356.5046280026245,
+      "p95_mT": -354.28905797126515,
+      "min_mT": -359.0986890071164,
+      "max_mT": -354.17076296101294,
+      "note": "side voltage probe midsections"
+    },
+    "corner_zone": {
+      "cell_count": 408,
+      "volume_fraction": 0.0408,
+      "mean_Hd_z_mT": -329.62271594047326,
+      "local_Nz": 0.8743514099800244,
+      "p05_mT": -357.05630873311617,
+      "p50_mT": -341.74741273724976,
+      "p95_mT": -262.9924524382523,
+      "min_mT": -358.0033251815088,
+      "max_mT": -259.87075222381264,
+      "note": "inner corner zones within l_ex of cross vertices"
+    }
+  }
+}

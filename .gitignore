@@ -14,6 +14,7 @@ state/
 # Project-local simulation executables and Python environment
 .tools/
 .venv/
+.venv-gpu/
 
 # regenerable layout screenshots
 理论学习资料/辅助文件/tmp/**/*.png
@@ -23,3 +24,14 @@ state/
 理论学习资料/辅助文件/tmp/**/*.json
 理论学习资料/辅助文件/tmp/**/*.html
 理论学习资料/辅助文件/output/**/*.review.json
+
+# Phase 2 only: local archives, field snapshots, trajectories and logs
+/simulations/shape_design/archive_temp/
+/simulations/shape_design/**/*.npy
+/simulations/shape_design/**/*.pt
+/simulations/shape_design/**/*.jsonl
+/simulations/shape_design/**/*.log
+/simulations/shape_design/**/*.err
+/simulations/shape_design/runs_group_e_oommf/**/*.omf
+/simulations/shape_design/runs_group_e_oommf/**/*.ohf
+/simulations/shape_design/runs_group_e_oommf/**/*.odt

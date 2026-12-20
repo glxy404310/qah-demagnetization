@@ -1,0 +1,65 @@
+{
+  "run_id": "ring_w58_2nm_Ku80k_eps0.001_tol0.01",
+  "timestamp": "2026-12-08T22:56:31",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.11.0+cu128",
+  "magnumnp_version": "2.2.0",
+  "dtype": "float64",
+  "mode": "full",
+  "p_demag": 100,
+  "material": {
+    "Ms": 300000.0,
+    "A": 5e-12,
+    "Ku": 80000.0,
+    "alpha": 0.5,
+    "gamma_G": 221000.0,
+    "l_ex_nm": 9.403159725930319
+  },
+  "protocol": {
+    "stop_deg_ns": 0.01,
+    "eps": 0.001,
+    "bb_maxiter": 20000,
+    "llg_atol": 1e-08,
+    "llg_rtol": 1e-08,
+    "llg_dt_s": 1e-11,
+    "llg_max_steps": 20000,
+    "llg_streak": 20
+  },
+  "geometry": {
+    "name": "ring_w58",
+    "group": "B",
+    "kind": "ring",
+    "description": "Equal-area ring (R_in=80 nm, R_out=138.32 nm, w~58.3 nm)",
+    "params": {
+      "r_in_nm": 80.0,
+      "r_out_nm": 138.319902571364
+    },
+    "box_nm": [
+      280.0,
+      280.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      140,
+      140,
+      2
+    ],
+    "origin_nm": [
+      -140.0,
+      -140.0,
+      0.0
+    ],
+    "mag_cells_2d": 10004,
+    "mag_cells_3d": 20008,
+    "area_nm2": 40016.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0004,
+    "volume_m3": 1.6006400000000003e-22,
+    "min_width_nm": 58.319902571364,
+    "width_over_thickness": 14.579975642841,
+    "width_over_lex": 6.202160153734282,
+    "aspect_ratio": null,
+    "recommended_p": 100
+  }
+}

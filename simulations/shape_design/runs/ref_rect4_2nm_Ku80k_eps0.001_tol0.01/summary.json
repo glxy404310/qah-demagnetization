@@ -1,0 +1,203 @@
+{
+  "run_id": "ref_rect4_2nm_Ku80k_eps0.001_tol0.01",
+  "geometry": {
+    "name": "ref_rect4",
+    "group": "A",
+    "kind": "rect",
+    "description": "Phase 1 4:1 rectangle baseline (400x100x4 nm)",
+    "params": {
+      "lx_nm": 400.0,
+      "ly_nm": 100.0
+    },
+    "box_nm": [
+      400.0,
+      100.0,
+      4.0
+    ],
+    "cell_nm": 2.0,
+    "mesh_n": [
+      200,
+      50,
+      2
+    ],
+    "origin_nm": [
+      -200.0,
+      -50.0,
+      0.0
+    ],
+    "mag_cells_2d": 10000,
+    "mag_cells_3d": 20000,
+    "area_nm2": 40000.0,
+    "target_area_nm2": 40000.0,
+    "area_rel_err": 0.0,
+    "volume_m3": 1.6000000000000004e-22,
+    "min_width_nm": 100.0,
+    "width_over_thickness": 25.0,
+    "width_over_lex": 10.634723105281115,
+    "aspect_ratio": 4.0,
+    "recommended_p": 100
+  },
+  "p_demag": 100,
+  "ku": 80000.0,
+  "stop_deg_ns": 0.01,
+  "eps": 0.001,
+  "static": {
+    "Nx": 0.013690285000128869,
+    "Ny": 0.057140628366159955,
+    "Nz": 0.9291690866354644,
+    "max_field_energy_diff": 2.220446049250313e-16,
+    "trace_err": 1.7532642004880472e-12,
+    "core_Hd_z_mT": -367.0198911470611,
+    "core_local_Nz": 0.9735504981795615,
+    "center_Hd_z_mT": -367.1008082676994,
+    "edge_Hd_z_mT": -312.58383290876975,
+    "checks": {
+      "field_energy_lt_1e-8": true,
+      "trace_lt_1e-6": true,
+      "analytic_lt_1e-4": true
+    },
+    "elapsed_s": 0.2578472999994119
+  },
+  "hysteresis": {
+    "coarse_points": 121,
+    "coarse_all_converged": true,
+    "sat_pos_mz": 0.9999998197370915,
+    "sat_neg_mz": -0.9999998197363578,
+    "Mr_pos_over_Ms": 0.9999998078362442,
+    "Mr_neg_over_Ms": -0.9999998078361357,
+    "fallback_count": 0,
+    "refinement": {
+      "down": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          -180.0,
+          -200.0
+        ],
+        "window_5mT": [
+          -180.0,
+          -185.0
+        ],
+        "n_5mT": 4,
+        "n_1mT": 5,
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            -182.0,
+            -181.0
+          ],
+          "first_reverse_bracket_mT": [
+            -182.0,
+            -181.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      },
+      "up": {
+        "status": "resolved",
+        "window_coarse_mT": [
+          180.0,
+          200.0
+        ],
+        "window_5mT": [
+          180.0,
+          185.0
+        ],
+        "n_5mT": 4,
+        "n_1mT": 5,
+        "brackets": {
+          "all_converged": true,
+          "bulk_flip_bracket_mT": [
+            181.0,
+            182.0
+          ],
+          "first_reverse_bracket_mT": [
+            181.0,
+            182.0
+          ],
+          "bulk_flip_pre_idx": 1,
+          "bulk_flip_post_idx": 2,
+          "first_reverse_pre_idx": 1,
+          "first_reverse_post_idx": 2
+        }
+      }
+    },
+    "coercivity": {
+      "Hc_bracket_mT": [
+        181.0,
+        182.0
+      ],
+      "Hc_mid_mT": 181.5,
+      "half_width_mT": 0.5
+    }
+  },
+  "nucleation": {
+    "b_target_mT": -182.0,
+    "seeded": true,
+    "eps": 0.001,
+    "atol": 1e-08,
+    "rtol": 1e-08,
+    "dt_ps": 10.0,
+    "converged_sustained": true,
+    "llg_flipped": true,
+    "total_steps": 6246,
+    "total_time_ps": 62460,
+    "elapsed_s": 1313.1296937999996,
+    "max_step_dE_J": 0.0,
+    "min_mean_m_norm": 0.32101319175269455,
+    "min_mean_m_norm_step": 6139,
+    "final_mean_mz": -0.9999998115690447,
+    "final_rate_deg_ns": 0.00010016401959089646,
+    "final_energy_oommf_J": -3.2924838545034916e-19,
+    "final_max_norm_err": 1.1102230246251565e-16,
+    "snapshots": {
+      "first_reverse": {
+        "file": "nuc_first_reverse.npy",
+        "step": 6110,
+        "time_ps": 61100,
+        "mean_mz": 0.7804722907474756,
+        "mean_m_norm": 0.9152155979562283,
+        "reversed_cells": 328,
+        "rate_deg_ns": 612.6486160346396,
+        "max_norm_err": 2.220446049250313e-16,
+        "spatial_nm": {
+          "x_min": -15.00000000000004,
+          "x_max": 14.999999999999963,
+          "x_mean": -4.783165733409455e-14,
+          "y_min": -11.00000000000002,
+          "y_max": 11.0,
+          "y_mean": -1.468743825748012e-14,
+          "z_min": 1.0,
+          "z_max": 3.0000000000000004,
+          "r_min": 1.414213562373061,
+          "r_mean": 9.784443915297016,
+          "r_max": 15.811388300841939
+        }
+      },
+      "bulk_flip": {
+        "file": "nuc_bulk_flip.npy",
+        "step": 6136,
+        "time_ps": 61360,
+        "mean_mz": -0.005848765496042745,
+        "mean_m_norm": 0.33134145206511545,
+        "reversed_cells": 9856,
+        "rate_deg_ns": 998.2162670828567,
+        "max_norm_err": 2.220446049250313e-16
+      },
+      "converged": {
+        "file": "nuc_converged.npy",
+        "step": 6246,
+        "time_ps": 62460,
+        "mean_mz": -0.9999998115690447,
+        "mean_m_norm": 0.9999998115690448,
+        "reversed_cells": 20000,
+        "rate_deg_ns": 0.00010016401959089646,
+        "max_norm_err": 1.1102230246251565e-16
+      }
+    }
+  },
+  "total_elapsed_s": 1398.8898919999992,
+  "disk_bytes": 6943532
+}
