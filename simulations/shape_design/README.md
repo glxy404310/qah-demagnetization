@@ -1,6 +1,6 @@
 # 第二阶段形状优化仿真
 
-[设计结果](DESIGN_RESULTS.md) · [实验方案](../../refine-logs/PHASE2_DESIGN_PLAN.md) · [验收记录](../../refine-logs/PHASE2_TRACKER.md)
+[设计结果](DESIGN_RESULTS.md) · [分组数据](analysis/) · [验收记录](analysis/integrity_audit.json)
 
 本阶段比较等厚薄膜的宽度、连通方式和探针几何如何影响面外磁化。M2-0 校验求解器，M2-1 至 M2-5 对应 A–E 组。2026-12-09 主批次共 67 例，分组计数为 7、12、3、26、19。后续补充检查单列。Group F 的真实低温材料参数和边缘粗糙度测试未开展。
 
@@ -14,7 +14,7 @@
 | D | 弱各向异性扫描，`runs_group_d/` | [CSV](analysis/group_d_summary.csv) · [JSON](analysis/group_d_summary.json) | [剩磁与矫顽场](figures/group_d_ku_phase_diagram.png) |
 | E | 网格、阈值、微扰与 CPU 复核，`runs_group_e/`、`runs_group_e_oommf/` | [CSV](analysis/group_e_summary.csv) · [JSON](analysis/group_e_summary.json) | [数值复核](figures/group_e_verification.png) |
 
-[geometries.py](geometries.py) 定义几何和掩膜，[runner.py](runner.py) 实现静态计算、正反向扫场、临界区加密与成核重放。每例先查 `summary.json`，再按需查 `config.json`、`static.json`、`hysteresis_coarse.json` 和 `refine_*.json`。`archive_temp/` 只存本机调试与中断记录。
+[geometries.py](geometries.py) 定义几何和掩膜，[runner.py](runner.py) 实现静态计算、正反向扫场、临界区加密与成核重放。每例先查 `summary.json`，再按需查 `config.json`、`static.json`、`hysteresis_coarse.json` 和 `refine_*.json`。
 
 **只读查阅**可直接使用上表。Git 省略场快照、轨迹、日志和 OOMMF 原始输出。仅有汇总数据时无法完整重绘，例如 C 组需要 `static_hd_z_mT_2d.npy` 和 `nuc_first_reverse.npy`。
 

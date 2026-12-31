@@ -1,18 +1,19 @@
 # 等面积薄膜形状比较
 
-本目录实现 [已确认的仿真计划](../../refine-logs/EXPERIMENT_PLAN.md)。输入使用教学参数 Ms=3×10⁵ A/m、A=5×10⁻¹² J/m、Ku=8×10⁴ J/m³，厚度 4 nm，目标面积 40,000 nm²。方形 200×200 nm，圆半径约 112.838 nm，长方形 400×100 nm。边界开放，零温，无缺陷、无 DMI。
+输入使用教学参数 Ms=3×10⁵ A/m、A=5×10⁻¹² J/m、Ku=8×10⁴ J/m³，厚度 4 nm，目标面积 40,000 nm²。方形 200×200 nm，圆半径约 112.838 nm，长方形 400×100 nm。边界开放，零温，无缺陷、无 DMI。
 
-## 当前结果与运行状态
+## 结果与数据
 
-- [status.json](status.json)：批次当前阶段，失败时包含原因。
-- [RESULTS.md](RESULTS.md)：从已完成算例生成的报告；缺失的数值检验会明确列为待完成。
+- [RESULTS.md](RESULTS.md)：三种基础形状的静态场、剩磁与翻转过程。
 - [analysis/results.json](analysis/results.json)：可机读的验证与翻转区间。
 - [环境说明](ENVIRONMENT.md)：本机路径、依赖和验证命令。
 - [环境验证结果](validation/environment_witness.json)、[状态继承校验](validation/history_check.json)。
 
-## 复现与继续
+## 获取原始场与独立复算
 
-工作目录为项目根目录。完整执行命令：
+当前版本保留输入、收敛表、逐场点数值和[独立审计](validation/final_audit.json)。磁化文件、场文件和中断记录见[原始批次](https://github.com/glxy404310/qah-demagnetization/tree/3726ab538122061674894521109d31840488442f/simulations/shape_comparison)。若要复核原始输出，请下载该提交或在完整克隆中另行检出该版本。JSON 中的磁化与场文件路径均相对原始批次解释。
+
+独立复算请在单独副本中进行。先将副本里的 `runs/`、`trajectories/`、`analysis/`、`figures/`、`verification_details.json` 移出计算目录，避免把已发布的数值当作可续算的检查点。保留 `validation/` 中的校验记录和程序。按[环境说明](ENVIRONMENT.md)准备依赖、验证基准后，在项目根目录运行
 
 ```powershell
 ./.venv/Scripts/python.exe simulations/shape_comparison/run_campaign.py --phase all
@@ -30,7 +31,7 @@
 
 ## 记录与验证
 
-每个 `runs/<run_id>/` 保存：
+完整复算后，每个直接求解的 `runs/<run_id>/` 包含以下文件。
 
 - `config.json`、`geometry.json`、`input.mif`、`initial.omf`：物理参数、实际磁性体积、外场路径、初态及可直接运行的输入。
 - `run.json`、`console.log`：命令、退出码、耗时、PID 与运行日志。
@@ -58,4 +59,4 @@
 
 ## 个别算例的迭代预算
 
-默认阶段迭代上限保持 100000。经原始轨迹核查后，个别未收敛算例可在 iteration_budget_overrides.json 中按完整 run_id 登记更高预算及理由；非默认值写入该算例 config.json，并与 MIF 核对。提高预算不改变停止阈值，触及上限而停止指标未达标仍为失败。修改已存在算例预算前须归档失败现场，从已通过前驱重算，禁止改写既有通过结果。历史失败保留在 interrupted/，最终审计须连同 DECISIONS.md 一并解释。
+默认阶段迭代上限保持 100000。经原始轨迹核查后，个别未收敛算例可在 iteration_budget_overrides.json 中按完整 run_id 登记更高预算及理由；非默认值写入该算例 config.json，并与 MIF 核对。提高预算不改变停止阈值，触及上限而停止指标未达标仍为失败。修改已存在算例预算前须归档失败现场，从已通过前驱重算，禁止改写既有通过结果。历史中断与失败尝试见原始批次的 `interrupted/`，处理依据见 [DECISIONS.md](DECISIONS.md)。

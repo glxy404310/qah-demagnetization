@@ -20,12 +20,27 @@ state/
 理论学习资料/辅助文件/tmp/**/*.png
 
 # Regenerable rendering reports and intermediate pages (keep scripts)
-.aris/traces/
+.aris/
 理论学习资料/辅助文件/tmp/**/*.json
 理论学习资料/辅助文件/tmp/**/*.html
 理论学习资料/辅助文件/output/**/*.review.json
 
-# Phase 2 only: local archives, field snapshots, trajectories and logs
+# Local OOMMF snapshots and process state. Keep compact tables and case inputs.
+/simulations/shape_comparison/**/*.omf
+/simulations/shape_comparison/**/*.ohf
+/simulations/shape_comparison/**/*.log
+/simulations/shape_comparison/runs/*/progress.json
+/simulations/shape_comparison/validation/historical/
+/simulations/shape_comparison/validation/pilot_*/
+/simulations/shape_comparison/interrupted/
+/simulations/shape_comparison/logs/
+/simulations/shape_comparison/controller.json
+/simulations/shape_comparison/launch.json
+/simulations/shape_comparison/status.json
+/simulations/shape_comparison/live_progress.json
+/simulations/shape_comparison/*worker*.json
+
+# Phase 2: local archives, field snapshots, trajectories and logs
 /simulations/shape_design/archive_temp/
 /simulations/shape_design/**/*.npy
 /simulations/shape_design/**/*.pt

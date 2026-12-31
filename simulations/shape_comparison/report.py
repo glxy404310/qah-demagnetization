@@ -28,6 +28,9 @@ def csv_write(name,rows):
 def build_report():
     from run_campaign import crossings,bracket
     from audit_outputs import audit
+    # Keep the numerical prerequisites independent of the retired project tracker.
+    assert json.loads((BASE/'validation/environment_witness.json').read_text(encoding='utf-8'))['all_passed']
+    assert json.loads((BASE/'validation/history_check.json').read_text(encoding='utf-8'))['passed']
     audit_result=audit()
     (BASE/'analysis').mkdir(exist_ok=True)
     (BASE/'figures').mkdir(exist_ok=True)
@@ -341,10 +344,8 @@ def build_report():
     lines+=['', '所有参数均为教学模型，零温、无缺陷、关闭进动。多初态结果是所测试初态的驻态，不是基态证明；磁滞中的零场点才用于报告剩磁。关闭进动的积分时间不代表物理翻转时间。微磁学结果不直接证明 QAH 或量子化霍尔电导。']
     mechanism = BASE/'analysis/LOCAL_REVERSAL.md'
     if mechanism.exists():
-        lines.extend(['', mechanism.read_text(encoding='utf-8').strip()])
+        lines.extend(['', mechanism.read_text(encoding='utf-8').strip().replace('](../figures/', '](figures/')])
     (BASE/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    from update_tracker import update
-    update()
     print('REPORT',json.dumps(dict(pending=pending,failed_checks=failed),ensure_ascii=False),flush=True)
     # A requested worker refresh occurs only at the completed-primary boundary.
     refresh=BASE/'refresh_worker_after_primary.json'

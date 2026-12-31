@@ -8,7 +8,7 @@
 
 ## 1. 求解协议与数值口径
 
-[第二阶段计划](../../refine-logs/PHASE2_DESIGN_PLAN.md)沿用[第一阶段](../shape_comparison/RESULTS.md)的教学参数。厚度 4 nm，目标面积 40,000 nm²（孤立单条为尺寸匹配对照），饱和磁化强度 3×10⁵ A/m，交换常数 5×10⁻¹² J/m，交换长度约 9.40 nm。除第 5 节外，单轴各向异性常数为 8×10⁴ J/m³。静态退磁场取均匀 +z 磁化下的厚度平均值，表中场量均按 μ₀H 报告。离散面积和实际尺寸以各目录的 `config.json` 或 `summary.json` 为准。
+本阶段沿用[第一阶段](../shape_comparison/RESULTS.md)的教学参数。厚度 4 nm，目标面积 40,000 nm²（孤立单条为尺寸匹配对照），饱和磁化强度 3×10⁵ A/m，交换常数 5×10⁻¹² J/m，交换长度约 9.40 nm。除第 5 节外，单轴各向异性常数为 8×10⁴ J/m³。静态退磁场取均匀 +z 磁化下的厚度平均值，表中场量均按 μ₀H 报告。离散面积和实际尺寸以各目录的 `config.json` 或 `summary.json` 为准。
 
 [GPU 主程序](runner.py)使用 RTX 5070、magnum.np 2.2.0、CUDA float64、`TORCH_COMPILE_DISABLE=1`。默认采用 2 nm 网格，先以 20 mT 步长完成 +600 → −600 → +600 mT 往返，再按 5 mT 和 1 mT 加密。阻尼系数 0.5，旋磁比 2.21×10⁵ m/(A·s)。
 
