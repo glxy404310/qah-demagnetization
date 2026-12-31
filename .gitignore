@@ -50,3 +50,6 @@ state/
 /simulations/shape_design/runs_group_e_oommf/**/*.omf
 /simulations/shape_design/runs_group_e_oommf/**/*.ohf
 /simulations/shape_design/runs_group_e_oommf/**/*.odt
+
+# Local Markdown-to-PDF dependencies
+/结题报告/node_modules/

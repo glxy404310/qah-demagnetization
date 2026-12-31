@@ -2,7 +2,7 @@
 
 南京大学物理学院 · 电磁学课程项目
 
-[在线阅读结题报告](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.md) · [Word 报告](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.docx) · [答辩 PPT](汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩_20261220.pptx) · [逐页讲稿](汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.md) · [答辩资料](汇报PPT/README.md)
+[在线阅读结题报告](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.md) · [PDF 报告](结题报告/基于微磁学模拟探讨量子反常霍尔效应的退磁场效应_结题报告.pdf) · [答辩 PPT](汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩_20261220.pptx) · [逐页讲稿](汇报PPT/基于微磁学模拟探讨QAH薄膜退磁场与形状优化_结题答辩讲稿_20261220.md) · [答辩资料](汇报PPT/README.md)
 
 **薄膜面积相同，为什么拉长一点几乎没用，做成窄条后却更难翻转？** 在厚度 4 nm、目标面积 40,000 nm² 的模拟中，把方片改成 4∶1 长方片，双支矫顽场的区间中点只提高了 1 mT。继续把短边收窄到 20 nm，中点比方片高出 **51 mT（28.3%）**。
 
@@ -44,8 +44,14 @@
 ```bash
 git clone --depth 1 https://github.com/glxy404310/qah-demagnetization.git
 cd qah-demagnetization
-python -m pip install python-docx==1.2.0 lxml Pillow
-python 结题报告/build_final_report_docx.py
+python 结题报告/check_report.py
+cd 结题报告
+npm install --no-save --no-package-lock markdown-it@15.3.0 katex@0.19.6 playwright-core@1.66.1
+node build_report.cjs
 ```
 
-最后一条命令核对两阶段数据，再从 Markdown 重建同名 Word 文件，无需 GPU 或求解器。完整重放和重新绘图需要场文件。第二阶段的原始场快照、轨迹和求解器日志未上传，可按复算说明生成。
+报告只编辑 Markdown 源稿。公式使用 LaTeX，`<!-- page -->` 指定换页位置。校验脚本核对两阶段数据、报告数字、三张表和图文链接。若改动数字，先核对数据，再更新脚本中的数字摘要。排版脚本用 KaTeX 排公式，由本机 Chrome 直接输出同名 PDF，生成时会检查页面尺寸并估算文字量。
+
+重建需 Python 3.12+、Node.js 22+、Chrome 和中文字体（推荐思源宋体、思源黑体或 Noto CJK）。使用 Edge 时将环境变量 `REPORT_BROWSER` 设为 `msedge`。仓库已附 10 幅成图，重建 PDF 无需 GPU、求解器或原始场文件。
+
+[重绘脚本](结题报告/plot_report.py)另需 NumPy、Matplotlib 及两阶段场快照。第一阶段若缺少本地轨迹，脚本从完整 Git 历史读取对应的 12 帧。第二阶段的原始场快照、轨迹和求解器日志未上传，可按复算说明生成。
